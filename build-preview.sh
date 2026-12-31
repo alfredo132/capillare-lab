@@ -19,7 +19,7 @@ done
 (cd "$tmp" && sha256sum -c "$OLDPWD/asset-packs.sha256")
 mkdir -p "$out"
 cp index.html styles.css app.js "$out/"
-cp -R campaigns fonts "$out/"
+cp -R campaigns "$out/"
 for pack in "$tmp"/asset-pack-*.zip; do unzip -oq "$pack" -d "$out"; done
 python3 - "$out" <<'PY'
 import json,sys
@@ -31,7 +31,7 @@ local=[x for x in items if x.get('foto_local','').startswith('assets/')]
 missing=[x['foto_local'] for x in local if not (p/x['foto_local']).is_file()]
 assert not missing, f'Fotos ausentes: {missing[:10]}'
 assert (p/'assets/capillare-lab-logo.png').is_file()
-assert all((p/'fonts'/f).is_file() for f in ['dm-sans-regular.woff','dm-sans-bold.woff','OFL.txt'])
+assert '--store-font:"Helvetica Neue",Helvetica,Arial,sans-serif' in (p/'styles.css').read_text()
 from html.parser import HTMLParser
 class HeroParser(HTMLParser):
     def __init__(self): super().__init__(); self.slides=[]; self.dots=[]; self.photos=[]
