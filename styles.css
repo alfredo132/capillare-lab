@@ -156,3 +156,19 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
 @media(max-width:1100px){.header-actions{gap:12px}.theme-trigger{padding:8px}}
 @media(max-width:760px){.header-actions{gap:9px}.theme-trigger{padding:7px;font-size:11px;gap:5px}.theme-caret{display:none}.theme-trigger-swatch{width:13px;height:13px}.theme-menu{right:-65px;width:300px}.theme-menu .palette-option{padding:9px 6px}.palette-swatches i{width:17px;height:26px}.palette-swatches i:last-child{width:9px}}
 @media(prefers-reduced-motion:reduce){.main-nav .offer-chip{animation:none}}
+
+/* Promoções: a cor de acento sinaliza economia sem mudar preços nem produtos. */
+:root[data-theme="flamingo"]{--sale-ink:#2349f5;--sale-on:#fff;--sale-soft:#edf0ff}
+:root[data-theme="green"]{--sale-ink:#a92d20;--sale-on:#191211;--sale-soft:#fff0eb}
+:root[data-theme="carbon"]{--sale-ink:#405900;--sale-on:#232727;--sale-soft:#f2ffd5}
+:root[data-theme="milk"]{--sale-ink:#9c2546;--sale-on:#fff;--sale-soft:#fbeaf0}
+.discount-badge{background:var(--theme-detail);color:var(--sale-on);font-weight:800}
+.price-area.is-on-sale .current-price{color:var(--sale-ink)}
+.price-area .pix-price.pix-saving{color:var(--sale-ink);font-weight:650}
+.price-area.is-on-sale .old-price{color:#797b77}
+.main-nav .offer-chip{background:var(--theme-detail);color:var(--sale-on);animation:offer-accent 4.5s ease-in-out infinite}
+@keyframes offer-accent{0%,100%{background:var(--theme-detail);color:var(--sale-on)}50%{background:var(--sale-soft);color:var(--sale-ink)}}
+.quick-links .quick-card[data-action="offers"]{background:var(--sale-soft);border-color:var(--theme-detail);color:var(--sale-ink)}
+.quick-links .quick-card[data-action="offers"]>span{color:var(--sale-ink)}
+#deals .section-eyebrow,#deals .see-all,[data-action="offers"].see-all{color:var(--sale-ink)}
+@media(prefers-reduced-motion:reduce){.main-nav .offer-chip{animation:none}}
