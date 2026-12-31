@@ -88,9 +88,21 @@ function openBrandPanel(trigger){
   const key=menuKey(trigger), label=key==='brands'?'Todas as marcas':trigger.textContent.trim();
   $('brand-panel-title').textContent=label;
   const items=brandsForMenu(key);
-  $('brand-panel-list').innerHTML=items.length?items.map(([brand,count])=>'<button type="button" data-menu-brand="'+esc(brand)+'"><span>'+esc(brand)+'</span><small aria-label="'+count+' produtos">'+count.toLocaleString('pt-BR')+'</small></button>').join(''):'<p class="brand-panel-empty">'+(products.length?'Nenhuma marca disponível nesta categoria.':'Carregando marcas…')+'</p>';
+  $('brand-panel-list').innerHTML=items.length?items.map(([brand])=>'<button type="button" data-menu-brand="'+esc(brand)+'">'+esc(brand)+'</button>').join(''):'<p class="brand-panel-empty">'+(products.length?'Nenhuma marca disponível nesta categoria.':'Carregando marcas…')+'</p>';
+  placeBrandPanel(trigger,items.length);
   brandPanel.hidden=false;
 }
+function placeBrandPanel(trigger,count){
+  const cols=Math.max(1,Math.min(3,Math.ceil(count/9))), rows=Math.max(1,Math.ceil(count/cols));
+  const header=$('header').getBoundingClientRect(), r=trigger.getBoundingClientRect();
+  const width=Math.min(header.width-32,Math.max(310,cols*210+40));
+  const x=Math.max(16,Math.min(r.left-header.left,header.width-width-16));
+  brandPanel.style.setProperty('--menu-cols',String(cols));
+  brandPanel.style.setProperty('--menu-rows',String(rows));
+  brandPanel.style.setProperty('--menu-width',width+'px');
+  brandPanel.style.setProperty('--menu-left',x+'px');
+}
+window.addEventListener('resize',()=>{if(activeMenu)placeBrandPanel(activeMenu,brandPanel.querySelectorAll('[data-menu-brand]').length)});
 function schedulePanelClose(){clearTimeout(menuTimer);menuTimer=setTimeout(()=>{if(!brandPanel.contains(document.activeElement))closeBrandPanel()},200)}
 function goToMenuProducts(brand=''){
   if(!activeMenu)return;
