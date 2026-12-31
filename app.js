@@ -8,14 +8,16 @@ const norm = v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').to
 const fmt = v=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Preço não informado';
 const num = v=>typeof v==='number'&&Number.isFinite(v)?v:null;
 // Promoções próprias da Capillare Lab; os dados originais da pesquisa não são sobrescritos.
-const storePromotions=new Map([['KT004916',{discount:30,pixDiscount:5}]]);
+const storePromotions=new Map([['KT004916',{saleCents:85000,pixDiscount:5}]]);
 function applyStorePromotion(p){
   const promo=storePromotions.get(String(p.sku));
   if(!promo||p.disponibilidade!=='Disponível na listagem'||num(p.preco_original)===null)return p;
   const baseCents=Math.round(p.preco_original*100);
-  const saleCents=Math.round(baseCents*(100-promo.discount)/100);
+  const saleCents=promo.saleCents;
+  if(saleCents<0||saleCents>=baseCents)return p;
+  const discount=Math.round((baseCents-saleCents)*100/baseCents);
   const pixCents=Math.round(saleCents*(100-promo.pixDiscount)/100);
-  return {...p,preco_atual_cartao:saleCents/100,preco_pix:pixCents/100,desconto_percentual:promo.discount,promocao_loja:true};
+  return {...p,preco_atual_cartao:saleCents/100,preco_pix:pixCents/100,desconto_percentual:discount,promocao_loja:true};
 }
 
 const available = p=>p.disponibilidade==='Disponível na listagem';
