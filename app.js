@@ -43,7 +43,7 @@ const storeBundleSpecs = [
     "48195",
     "48196",
     "48197",
-    250
+    250.9
   ],
   [
     "CAP-WELLA-FUSION-TRIO",
@@ -51,7 +51,7 @@ const storeBundleSpecs = [
     "52094",
     "52099",
     "52097",
-    250
+    250.9
   ],
   [
     "CAP-WELLA-NUTRI-TRIO",
@@ -59,7 +59,7 @@ const storeBundleSpecs = [
     "57399",
     "57400",
     "57353",
-    190
+    190.9
   ],
   [
     "CAP-WELLA-COLOR-TRIO",
@@ -67,7 +67,7 @@ const storeBundleSpecs = [
     "57396",
     "57397",
     "57398",
-    200
+    200.9
   ],
   [
     "CAP-WELLA-REPAIR-TRIO",
@@ -75,7 +75,7 @@ const storeBundleSpecs = [
     "20058286",
     "20058288",
     "20060449",
-    380
+    380.9
   ],
   [
     "CAP-WELLA-LUXE-TRIO",
@@ -83,7 +83,55 @@ const storeBundleSpecs = [
     "20064674",
     "20064581",
     "20064579",
-    360
+    360.9
+  ],
+  [
+    "CAP-KERASTASE-GLOSS-TRIO",
+    "Gloss Absolu",
+    "20073511",
+    "20073512",
+    "20079227",
+    685.9
+  ],
+  [
+    "CAP-KERASTASE-PREMIERE-TRIO",
+    "Première",
+    "20064365",
+    "20064366",
+    "20064367",
+    715.9
+  ],
+  [
+    "CAP-KERASTASE-GENESIS-TRIO",
+    "Genesis",
+    "77478",
+    "77479",
+    "77480",
+    730.9
+  ],
+  [
+    "CAP-KERASTASE-NUTRITIVE-TRIO",
+    "Nutritive",
+    "20058382",
+    "20058383",
+    "20058384",
+    587.9
+  ],
+  [
+    "CAP-KERASTASE-CHROMA-TRIO",
+    "Chroma Absolu",
+    "20048347",
+    "20048352",
+    "20048351",
+    678.9
+  ],
+  [
+    "CAP-KERASTASE-BLOND-TRIO",
+    "Blond Absolu",
+    "67180",
+    "67183",
+    "67184",
+    687.9
   ]
 ];
 function makeStoreBundles(items){
@@ -91,12 +139,14 @@ function makeStoreBundles(items){
   return storeBundleSpecs.flatMap(([sku,line,shampoo,conditioner,mask,sale])=>{
     const componentProducts=[shampoo,conditioner,mask].map(s=>itemBySku.get(s));
     if(!componentProducts.every(p=>p&&canAdd(p)))return [];
+    const brand=componentProducts[0].marca;
+    if(!componentProducts.every(p=>p.marca===brand))return [];
     const referenceCents=componentProducts.reduce((sum,p)=>sum+Math.round(price(p)*100),0);
     const saleCents=Math.round(sale*100);
     if(saleCents<=0||referenceCents<=saleCents)return [];
     return [{
-      id:sku,sku,marca:'Wella Professionals',categoria:'Kit',
-      produto:'Kit Wella Professionals '+line+' - Shampoo, Condicionador e Máscara (3 Produtos)',
+      id:sku,sku,marca:brand,categoria:'Kit',
+      produto:'Kit '+brand+' '+line+' - Shampoo, Condicionador e Máscara (3 Produtos)',
       descricao:'Rotina de três produtos da linha '+line+'. Contém: '+componentProducts.map(p=>p.produto).join('; ')+'.',
       preco_original:referenceCents/100,preco_atual_cartao:saleCents/100,preco_pix:null,
       desconto_percentual:Math.round((referenceCents-saleCents)*100/referenceCents),
@@ -124,7 +174,7 @@ const state={query:'',brand:'',category:'',status:'all',sort:'relevance'};
 function remotePhoto(p){try{let u=new URL(p.foto_url);if(u.protocol==='https:'&&u.hostname==='cdn.gbmedia.com.br')return u.href}catch{}return ''}
 function safePhoto(p){if(typeof p.foto_local==='string'&&p.foto_local.startsWith('data:image/webp;base64,'))return p.foto_local;if(typeof p.foto_local==='string'&&/^assets\/produtos\/[A-Za-z0-9_-]+\.webp$/.test(p.foto_local))return p.foto_local;return remotePhoto(p)||placeholder}
 function safeLink(p){try{let u=new URL(p.produto_url);if(u.protocol==='https:'&&u.hostname==='www.belezanaweb.com.br')return u.href}catch{}return null}
-function img(p,{className='',loading='lazy'}={}){if(p.kit_proprio&&p.componentProducts?.length===3)return '<span class="kit-packshots '+esc(className)+'" role="group" aria-label="'+esc(p.produto)+'">'+p.componentProducts.map(x=>img(x,{loading})).join('')+'</span>';const src=safePhoto(p),fallback=remotePhoto(p);return '<img class="'+esc(className)+'" data-product-image="1" '+(fallback&&src!==fallback?'data-fallback="'+esc(fallback)+'" ':'')+'src="'+esc(src)+'" alt="'+esc(p.produto)+'" loading="'+loading+'" decoding="async" referrerpolicy="no-referrer">'}
+function img(p,{className='',loading='lazy'}={}){if(p.kit_proprio&&p.componentProducts?.length===3)return '<span class="kit-packshots '+(p.marca==='Kérastase'?'kit-packshots--kerastase ':'')+esc(className)+'" role="group" aria-label="'+esc(p.produto)+'">'+p.componentProducts.map(x=>img(x,{loading})).join('')+'</span>';const src=safePhoto(p),fallback=remotePhoto(p);return '<img class="'+esc(className)+'" data-product-image="1" '+(fallback&&src!==fallback?'data-fallback="'+esc(fallback)+'" ':'')+'src="'+esc(src)+'" alt="'+esc(p.produto)+'" loading="'+loading+'" decoding="async" referrerpolicy="no-referrer">'}
 document.addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement)||!el.dataset.productImage||el.dataset.failed)return;const fallback=el.dataset.fallback;if(fallback){delete el.dataset.fallback;el.src=fallback;return}el.dataset.failed='1';el.src=placeholder;el.closest('.product-photo')?.classList.add('missing')},true);
 function label(p){return p.nota==null?'<span class="rating muted">Sem avaliação registrada</span>':'<span class="rating" aria-label="Nota '+esc(p.nota)+' de 5'+(num(p.avaliacoes)!==null?', '+esc(p.avaliacoes)+' avaliações':'')+'"><span class="rating-stars" aria-hidden="true">'+('★'.repeat(Math.round(Math.max(0,Math.min(5,p.nota))))+'☆'.repeat(5-Math.round(Math.max(0,Math.min(5,p.nota)))))+'</span><b>'+esc(Number(p.nota).toLocaleString('pt-BR'))+'</b>'+(num(p.avaliacoes)!==null?'<small>('+p.avaliacoes.toLocaleString('pt-BR')+')</small>':'')+'</span>'}
 function priceMarkup(p){if(!available(p))return '<div class="price-area"><span class="stock-warning">Indisponível</span>'+(num(p.preco_referencia_indisponivel)!==null?'<span class="price-note">Ref. '+fmt(p.preco_referencia_indisponivel)+'</span>':'')+'</div>';const val=price(p),old=num(p.preco_original),pix=num(p.preco_pix);return '<div class="price-area'+(hasDiscount(p)?' is-on-sale':'')+'"><span class="old-price'+(p.kit_proprio?' bundle-reference':'')+'">'+(old!==null&&val!==null&&old>val?(p.kit_proprio?'Avulsos: ':'')+fmt(old):'&nbsp;')+'</span><div class="current-price">'+(val===null?'Sob consulta':fmt(val))+'</div>'+(pix!==null&&pix!==val?'<span class="pix-price'+(val!==null&&pix<val?' pix-saving':'')+'">'+fmt(pix)+' no Pix</span>':'<span class="price-note">'+(p.kit_proprio?'Preço do kit':p.promocao_loja?'Oferta da loja':'Preço na pesquisa')+'</span>')+'</div>'}
@@ -151,7 +201,7 @@ function showCatalog(next={}){mode=next.mode||'all';Object.assign(state,{query:'
 function renderRail(id,items){const rail=$(id);rail.innerHTML=items.map(card).join('');const frame=rail.closest('.rail-frame'),prev=qs('.rail-prev',frame),next=qs('.rail-next',frame),progress=qs('.rail-progress span',frame.closest('.showcase'));const sync=()=>{let max=Math.max(0,rail.scrollWidth-rail.clientWidth);prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max-2;const portion=max?rail.clientWidth/rail.scrollWidth:1,span=85*portion;progress.style.width=span+'px';progress.style.transform='translateX('+((85-span)*(max?rail.scrollLeft/max:0))+'px)'};prev.onclick=()=>rail.scrollBy({left:-rail.clientWidth,behavior:reduced?'instant':'smooth'});next.onclick=()=>rail.scrollBy({left:rail.clientWidth,behavior:reduced?'instant':'smooth'});rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);requestAnimationFrame(sync)}
 function selectUnique(list,n){const seen=new Set();let out=[];for(const x of list){if(x&&available(x)&&!seen.has(x.id)){seen.add(x.id);out.push(x);if(out.length>=n)break}}return out}
 function skuList(skus){const m=new Map(products.map(x=>[x.sku,x]));return skus.map(s=>m.get(String(s))).filter(Boolean)}
-function makeShowcases(){const active=products.filter(available);const byPop=[...active].sort(byReview);const featured=selectUnique([...skuList(['48198','20073512','Z59426','20042897','KT005762']),...byPop],20);const wella=selectUnique([...active.filter(x=>x.kit_proprio&&x.marca==='Wella Professionals'),...skuList(['48198','48202','52096','48199','62464','59761','KT002042','52259']),...byPop.filter(x=>x.marca==='Wella Professionals')],20);const asia=selectUnique([...skuList(['20056434']),...byPop.filter(x=>asianBrands.has(x.marca))],20);const offers=selectUnique([...skuList(['KT002047','KT004916','KT005669','Z94757','KT003860']).filter(x=>num(x.desconto_percentual)>0),...active.filter(x=>num(x.desconto_percentual)>0).sort(byDiscount)],20);renderRail('featured-rail',featured);renderRail('wella-rail',wella);renderRail('asian-rail',asia);renderRail('deals-rail',offers)}
+function makeShowcases(){const active=products.filter(available);const byPop=[...active].sort(byReview);const featured=selectUnique([...skuList(['48198','20073512','Z59426','20042897','KT005762']),...byPop],20);const wella=selectUnique([...active.filter(x=>x.kit_proprio&&x.marca==='Wella Professionals'),...skuList(['48198','48202','52096','48199','62464','59761','KT002042','52259']),...byPop.filter(x=>x.marca==='Wella Professionals')],20);const kerastase=selectUnique([...active.filter(x=>x.kit_proprio&&x.marca==='Kérastase'),...skuList(['KT004916']),...byPop.filter(x=>x.marca==='Kérastase')],20);const asia=selectUnique([...skuList(['20056434']),...byPop.filter(x=>asianBrands.has(x.marca))],20);const offers=selectUnique([...skuList(['KT002047','KT004916','KT005669','Z94757','KT003860']).filter(x=>num(x.desconto_percentual)>0),...active.filter(x=>num(x.desconto_percentual)>0).sort(byDiscount)],20);renderRail('featured-rail',featured);renderRail('wella-rail',wella);renderRail('kerastase-rail',kerastase);renderRail('asian-rail',asia);renderRail('deals-rail',offers)}
 function fillFilters(){const sortedBrands=[...brands.keys()].sort((a,b)=>a.localeCompare(b,'pt-BR'));for(const [select,values,counts] of [[$('filter-brand'),sortedBrands,brands],[$('filter-category'),[...categories.keys()].sort((a,b)=>a.localeCompare(b,'pt-BR')),categories]])for(const val of values){let opt=document.createElement('option');opt.value=val;opt.textContent=val+' ('+counts.get(val).toLocaleString('pt-BR')+')';select.append(opt)}}
 // Menu de marcas dinâmico; só exibe marcas com produtos disponíveis na pesquisa.
 const brandPanel=$('brand-panel'), nav=$('navigation'), navTriggers=qsa('#navigation [data-nav-menu]');

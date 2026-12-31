@@ -352,3 +352,9 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
 .drawer-item .kit-packshots{width:68px;height:68px}
 .suggestion .kit-packshots{width:43px;height:43px}
 .old-price.bundle-reference{text-decoration:none}
+
+/* Kérastase: largura proporcional às embalagens mais largas de 200 e 250 ml. */
+.kit-packshots--kerastase img,.product-photo .kit-packshots--kerastase img,.detail-photo .kit-packshots--kerastase img,.drawer-item .kit-packshots--kerastase img{width:64%;height:64%;bottom:13%}
+.kit-packshots--kerastase img:nth-child(1){left:17%}
+.kit-packshots--kerastase img:nth-child(2){left:43%}
+.kit-packshots--kerastase img:nth-child(3){left:72%}
