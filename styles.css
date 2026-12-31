@@ -340,3 +340,15 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
  .brand-panel-list{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
  .brand-panel-list button{font-size:13px;padding:8px 0}
 }
+
+/* Composição das três fotos reais: embalagens na mesma escala e alinhadas pela base. */
+.kit-packshots{display:block;position:relative;width:100%;aspect-ratio:1;max-height:100%;isolation:isolate;overflow:hidden;flex-shrink:0}
+.kit-packshots img,.product-photo .kit-packshots img,.detail-photo .kit-packshots img,.drawer-item .kit-packshots img{position:absolute;width:76%;height:76%;max-width:none;max-height:none;object-fit:contain;bottom:8%;transform:translateX(-50%);mix-blend-mode:multiply;display:block}
+.kit-packshots img:nth-child(1){left:15%}
+.kit-packshots img:nth-child(2){left:40%}
+.kit-packshots img:nth-child(3){left:73%}
+.product-photo .kit-packshots{height:100%}
+.detail-photo .kit-packshots{max-width:420px}
+.drawer-item .kit-packshots{width:68px;height:68px}
+.suggestion .kit-packshots{width:43px;height:43px}
+.old-price.bundle-reference{text-decoration:none}

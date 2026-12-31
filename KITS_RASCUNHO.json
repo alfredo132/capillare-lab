@@ -14,7 +14,10 @@
     ],
     "total_avulso": 313.7,
     "total_referencia": 627.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 250,
+    "desconto_percentual": 20,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-OIL-TRIO"
   },
   {
     "marca": "Wella",
@@ -31,7 +34,10 @@
     ],
     "total_avulso": 373.7,
     "total_referencia": 605.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 250,
+    "desconto_percentual": 33,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-FUSION-TRIO"
   },
   {
     "marca": "Wella",
@@ -48,7 +54,10 @@
     ],
     "total_avulso": 294.7,
     "total_referencia": 505.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 190,
+    "desconto_percentual": 36,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-NUTRI-TRIO"
   },
   {
     "marca": "Wella",
@@ -65,7 +74,10 @@
     ],
     "total_avulso": 282.7,
     "total_referencia": 523.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 200,
+    "desconto_percentual": 29,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-COLOR-TRIO"
   },
   {
     "marca": "Wella",
@@ -82,7 +94,10 @@
     ],
     "total_avulso": 547.7,
     "total_referencia": 812.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 380,
+    "desconto_percentual": 31,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-REPAIR-TRIO"
   },
   {
     "marca": "Wella",
@@ -99,7 +114,10 @@
     ],
     "total_avulso": 529.7,
     "total_referencia": 812.7,
-    "preco_kit_proposto": null
+    "preco_kit_proposto": 360,
+    "desconto_percentual": 32,
+    "status": "aprovado",
+    "sku_kit": "CAP-WELLA-LUXE-TRIO"
   },
   {
     "marca": "Kérastase",
