@@ -10,15 +10,26 @@ const num = v=>typeof v==='number'&&Number.isFinite(v)?v:null;
 // Promoções próprias da Capillare Lab; os dados originais da pesquisa não são sobrescritos.
 const storePromotions=new Map([['KT004916',{saleCents:85000,pixDiscount:5}]]);
 function applyStorePromotion(p){
-  const promo=storePromotions.get(String(p.sku));
-  if(!promo||p.disponibilidade!=='Disponível na listagem'||num(p.preco_original)===null)return p;
-  const baseCents=Math.round(p.preco_original*100);
-  const saleCents=promo.saleCents;
-  if(saleCents<0||saleCents>=baseCents)return p;
-  const discount=Math.round((baseCents-saleCents)*100/baseCents);
-  const pixCents=Math.round(saleCents*(100-promo.pixDiscount)/100);
-  return {...p,preco_atual_cartao:saleCents/100,preco_pix:pixCents/100,desconto_percentual:discount,promocao_loja:true};
+  if(p.disponibilidade!=='Disponível na listagem'||num(p.preco_original)===null||p.preco_original<=0)return p;
+  const baseCents=Math.round(p.preco_original*100), promo=storePromotions.get(String(p.sku));
+  if(promo){
+    const saleCents=promo.saleCents;
+    if(saleCents<0||saleCents>=baseCents)return p;
+    const discount=Math.round((baseCents-saleCents)*100/baseCents);
+    const pixCents=Math.round(saleCents*(100-promo.pixDiscount)/100);
+    return {...p,preco_atual_cartao:saleCents/100,preco_pix:pixCents/100,desconto_percentual:discount,promocao_loja:true};
+  }
+  // Campanha: descontos existentes de 1% a 19% ganham 5 pontos percentuais.
+  const oldDiscount=num(p.desconto_percentual),oldPrice=num(p.preco_atual_cartao);
+  if(oldDiscount===null||oldDiscount<=0||oldDiscount>=20||oldPrice===null||oldPrice<=0)return p;
+  const discount=oldDiscount+5, saleCents=Math.round(baseCents*(100-discount)/100);
+  const oldCents=Math.round(oldPrice*100);
+  if(saleCents>=oldCents||saleCents<=0)return p;
+  const oldPix=num(p.preco_pix);
+  const pixCents=oldPix!==null?Math.round(saleCents*Math.round(oldPix*100)/oldCents):null;
+  return {...p,preco_atual_cartao:saleCents/100,preco_pix:pixCents===null?null:pixCents/100,desconto_percentual:discount,promocao_loja:true};
 }
+
 
 const available = p=>p.disponibilidade==='Disponível na listagem';
 const price = p=>num(p.preco_atual_cartao)??num(p.preco_original);
