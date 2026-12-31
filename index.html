@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="flamingo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
   <div class="header-main shell">
     <a class="wordmark" href="#inicio" aria-label="Capillare Lab — início"><span class="logo-frame"><img class="brand-logo" src="assets/capillare-lab-logo.png" alt="Capillare Lab"></span></a>
     <form class="searchbox" id="header-search" role="search"><label class="sr-only" for="search-input">Buscar produtos</label><input id="search-input" type="search" autocomplete="off" placeholder="O que você procura hoje?"><button aria-label="Buscar" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg></button><div class="search-suggestions" id="search-suggestions" hidden></div></form>
-    <div class="header-actions"><button class="header-action" id="favorites-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 8.4c0 4.6-8.8 9.7-8.8 9.7s-8.8-5.1-8.8-9.7a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z" stroke-linejoin="round"/></svg><span>Favoritos</span><b id="favorites-count" class="counter" hidden>0</b></button><button class="header-action bag-button" id="bag-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.8" y="7.8" width="14.4" height="13.2" rx="2.4"/><path d="M8.3 9V6a3.7 3.7 0 1 1 7.4 0v3" stroke-linecap="round"/></svg><span>Sacola</span><b id="bag-count" class="counter">0</b></button></div>
+    <div class="header-actions"><details class="theme-picker" id="theme-picker"><summary class="theme-trigger"><span class="theme-trigger-swatch" aria-hidden="true"></span><span>Testar cores</span><span class="theme-caret" aria-hidden="true">⌄</span></summary><div class="theme-menu"><div class="theme-menu-heading">Paletas da loja</div><button class="palette-option" type="button" data-theme-choice="flamingo" aria-pressed="true"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#FC8EAC"></i><i style="--swatch:#65324B"></i><i style="--swatch:#2349F5"></i></span><span class="palette-text"><strong>Flamingo Pink · Plum Pink</strong><small>Detalhe: Electric Blue</small></span><span class="palette-check" aria-hidden="true">✓</span></button><button class="palette-option" type="button" data-theme-choice="green" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#315540"></i><i style="--swatch:#E8DDCC"></i><i style="--swatch:#E34234"></i></span><span class="palette-text"><strong>Green · Bone</strong><small>Detalhe: Vermilion</small></span><span class="palette-check" aria-hidden="true">✓</span></button><button class="palette-option" type="button" data-theme-choice="carbon" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#232727"></i><i style="--swatch:#E2E5E6"></i><i style="--swatch:#C9FF24"></i></span><span class="palette-text"><strong>Carbon · Fog</strong><small>Detalhe: Laser Lime</small></span><span class="palette-check" aria-hidden="true">✓</span></button><button class="palette-option" type="button" data-theme-choice="milk" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#FFF9ED"></i><i style="--swatch:#573B32"></i><i style="--swatch:#9C2546"></i></span><span class="palette-text"><strong>Milk · Cacao</strong><small>Detalhe: Morello</small></span><span class="palette-check" aria-hidden="true">✓</span></button></div></details><button class="header-action" id="favorites-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 8.4c0 4.6-8.8 9.7-8.8 9.7s-8.8-5.1-8.8-9.7a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z" stroke-linejoin="round"/></svg><span>Favoritos</span><b id="favorites-count" class="counter" hidden>0</b></button><button class="header-action bag-button" id="bag-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.8" y="7.8" width="14.4" height="13.2" rx="2.4"/><path d="M8.3 9V6a3.7 3.7 0 1 1 7.4 0v3" stroke-linecap="round"/></svg><span>Sacola</span><b id="bag-count" class="counter">0</b></button></div>
   </div>
   <nav id="navigation" class="main-nav shell" aria-label="Categorias">
     <button class="offer-chip" data-action="offers" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z" stroke-linejoin="round"/></svg> Ofertas</button>
@@ -28,19 +28,49 @@
   <div id="inicio"></div>
   <section class="hero shell" aria-label="Campanhas de destaque" aria-roledescription="carrossel">
     <div class="hero-track" id="hero-track">
-      <article class="hero-slide active campaign-full campaign-models" data-slide="0" aria-hidden="false">
+      <article class="hero-slide active campaign-full campaign-original original-cream" data-slide="0" aria-hidden="false">
+        <button class="campaign-image-link" type="button" data-brand="Kérastase" aria-label="Explorar Kérastase">
+          <img src="campaigns/kerastase-gloss-absolu.webp" alt="Modelo com cabelo castanho ondulado e produtos Gloss Absolu Crème da Kérastase." fetchpriority="high">
+        </button>
+        <div class="campaign-caption"><span>Kérastase · Gloss Absolu Crème</span><button type="button" class="campaign-link" data-brand="Kérastase">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-original original-wella" data-slide="1" aria-hidden="true" inert>
+        <button class="campaign-image-link" type="button" data-brand="Wella Professionals" aria-label="Explorar Wella Professionals">
+          <img src="campaigns/wella-professionals.webp" alt="Modelo com cabelo liso verde e campanha Wella Professionals." loading="lazy" decoding="async">
+        </button>
+        <div class="campaign-caption"><span>Wella Professionals · Encontre sua rotina</span><button type="button" class="campaign-link" data-brand="Wella Professionals">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-original original-sleek" data-slide="2" aria-hidden="true" inert>
+        <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
+          <img src="campaigns/loreal-keratin-alpha-sleek.webp" alt="Modelo com cabelos longos em movimento e linha Keratin Alpha Sleek de L’Oréal Professionnel." loading="lazy" decoding="async">
+        </button>
+        <div class="campaign-caption"><span>L’Oréal Professionnel · Keratin Alpha Sleek</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-original original-vitamino" data-slide="3" aria-hidden="true" inert>
+        <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
+          <img src="campaigns/loreal-vitamino-color.webp" alt="Modelo com cabelos vermelhos e linha Vitamino Color Spectrum de L’Oréal Professionnel." loading="lazy" decoding="async">
+        </button>
+        <div class="campaign-caption"><span>L’Oréal Professionnel · Vitamino Color Spectrum</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-original original-metal" data-slide="4" aria-hidden="true" inert>
+        <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
+          <img src="campaigns/loreal-metal-detox.webp" alt="Campanha da linha Metal Detox de L’Oréal Professionnel com os produtos de cuidado capilar." loading="lazy" decoding="async">
+        </button>
+        <div class="campaign-caption"><span>L’Oréal Professionnel · Metal Detox</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-models" data-slide="5" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="L'Oréal Professionnel" aria-label="Explorar produtos L'Oréal Professionnel">
-          <img src="assets/campanhas/loreal-modelos-referencia.png" alt="L'Oréal Professionnel Paris: três modelos com cabelos ondulados, lisos e crespos." fetchpriority="high">
+          <img src="assets/campanhas/loreal-modelos-referencia.png" alt="L'Oréal Professionnel Paris: três modelos com cabelos ondulados, lisos e crespos." loading="lazy" decoding="async">
         </button>
         <div class="campaign-caption"><span>Cuidados profissionais para cada tipo de cabelo</span><button class="campaign-link" data-brand="L'Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
       </article>
-      <article class="hero-slide campaign-full campaign-promo" data-slide="1" aria-hidden="true" inert>
+      <article class="hero-slide campaign-full campaign-promo" data-slide="6" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="L'Oréal Professionnel" aria-label="Ver seleção L'Oréal Professionnel (imagem promocional de referência, não ativa)">
           <img src="assets/campanhas/loreal-mini-mascaras-referencia.png" alt="Campanha de referência L'Oréal Professionnel com mini máscaras Absolut Repair e Pro Longer." loading="lazy">
         </button>
         <div class="campaign-caption promo-caption"><span>Exemplo de campanha — brinde ainda não confirmado</span><button class="campaign-link" data-brand="L'Oréal Professionnel">Ver seleção <span>→</span></button></div>
       </article>
-      <article class="hero-slide campaign-selection wella-edit" data-slide="2" aria-hidden="true" inert>
+      <article class="hero-slide campaign-selection wella-edit" data-slide="7" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Wella Professionals</span><h2>O seu ritual de salão.</h2><p>Brilho, reparação e cuidado profissional.</p><button class="hero-cta" data-brand="Wella Professionals">Explorar Wella <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="5795" aria-label="Ver Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml"><img src="assets/produtos/48202.webp" alt="Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml" loading="lazy" decoding="async"></button>
@@ -48,7 +78,7 @@
           <button class="campaign-product" type="button" data-details="5099" aria-label="Ver Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)"><img src="assets/produtos/KIT011202.webp" alt="Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
-      <article class="hero-slide campaign-selection repair-edit" data-slide="3" aria-hidden="true" inert>
+      <article class="hero-slide campaign-selection repair-edit" data-slide="8" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">L&#x27;Oréal Professionnel &amp; Redken</span><h2>Reparação que faz parte da rotina.</h2><p>Conheça as linhas Absolut Repair, Metal Detox e Acidic Bonding.</p><button class="hero-cta" data-category="Kit">Ver kits <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="2137" aria-label="Ver Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)"><img src="assets/produtos/KT003874.webp" alt="Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)" loading="lazy" decoding="async"></button>
@@ -56,7 +86,7 @@
           <button class="campaign-product" type="button" data-details="3324" aria-label="Ver Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)"><img src="assets/produtos/KT000252.webp" alt="Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
-      <article class="hero-slide campaign-selection kerastase-edit" data-slide="4" aria-hidden="true" inert>
+      <article class="hero-slide campaign-selection kerastase-edit" data-slide="9" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Kérastase</span><h2>Um toque de luxo.</h2><p>Gloss Absolu e Genesis: cuidado para cada ritual capilar.</p><button class="hero-cta" data-brand="Kérastase">Conhecer Kérastase <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="1470" aria-label="Ver Kit Kérastase Gloss Absolu Home Trio (3 Produtos)"><img src="assets/produtos/KT005050.webp" alt="Kit Kérastase Gloss Absolu Home Trio (3 Produtos)" loading="lazy" decoding="async"></button>
@@ -64,7 +94,7 @@
           <button class="campaign-product" type="button" data-details="1422" aria-label="Ver Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)"><img src="assets/produtos/78557.webp" alt="Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
-      <article class="hero-slide campaign-selection asian-edit" data-slide="5" aria-hidden="true" inert>
+      <article class="hero-slide campaign-selection asian-edit" data-slide="10" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Beleza asiática</span><h2>Descobertas do Japão e da Coreia.</h2><p>Fino, Tsubaki e Mise en Scène para renovar sua rotina.</p><button class="hero-cta" data-action="asian">Ver seleção asiática <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="0931" aria-label="Ver Fino Premium Touch - Máscara Capilar 230g"><img src="assets/produtos/MP357747.webp" alt="Fino Premium Touch - Máscara Capilar 230g" loading="lazy" decoding="async"></button>
@@ -72,7 +102,7 @@
           <button class="campaign-product" type="button" data-details="3155" aria-label="Ver Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)"><img src="assets/produtos/MP496614.webp" alt="Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
-      <article class="hero-slide campaign-selection shine-edit" data-slide="6" aria-hidden="true" inert>
+      <article class="hero-slide campaign-selection shine-edit" data-slide="11" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Brilho &amp; maciez</span><h2>O cuidado que ilumina.</h2><p>&amp;honey e Moroccanoil: conheça os favoritos de brilho.</p><button class="hero-cta" data-category="Óleo">Explorar óleos <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="0937" aria-label="Ver &amp;honey Deep Moist 1.0 - Shampoo 440ml"><img src="assets/produtos/20080408.webp" alt="&amp;honey Deep Moist 1.0 - Shampoo 440ml" loading="lazy" decoding="async"></button>
@@ -82,7 +112,7 @@
       </article>
     </div>
     <button class="hero-arrow hero-prev" id="hero-prev" aria-label="Campanha anterior">‹</button><button class="hero-arrow hero-next" id="hero-next" aria-label="Próxima campanha">›</button>
-    <div class="hero-controls"><div id="hero-dots" class="hero-dots" aria-label="Selecionar campanha"><button aria-label="Campanha 1" aria-pressed="true" data-dot="0"></button><button aria-label="Campanha 2" aria-pressed="false" data-dot="1"></button><button aria-label="Campanha 3" aria-pressed="false" data-dot="2"></button><button aria-label="Campanha 4" aria-pressed="false" data-dot="3"></button><button aria-label="Campanha 5" aria-pressed="false" data-dot="4"></button><button aria-label="Campanha 6" aria-pressed="false" data-dot="5"></button><button aria-label="Campanha 7" aria-pressed="false" data-dot="6"></button></div><button id="hero-pause" class="hero-pause" aria-label="Pausar campanhas">Ⅱ</button></div>
+    <div class="hero-controls"><div id="hero-dots" class="hero-dots" aria-label="Selecionar campanha"><button aria-label="Campanha 1" aria-pressed="true" data-dot="0"></button><button aria-label="Campanha 2" aria-pressed="false" data-dot="1"></button><button aria-label="Campanha 3" aria-pressed="false" data-dot="2"></button><button aria-label="Campanha 4" aria-pressed="false" data-dot="3"></button><button aria-label="Campanha 5" aria-pressed="false" data-dot="4"></button><button aria-label="Campanha 6" aria-pressed="false" data-dot="5"></button><button aria-label="Campanha 7" aria-pressed="false" data-dot="6"></button><button aria-label="Campanha 8" aria-pressed="false" data-dot="7"></button><button aria-label="Campanha 9" aria-pressed="false" data-dot="8"></button><button aria-label="Campanha 10" aria-pressed="false" data-dot="9"></button><button aria-label="Campanha 11" aria-pressed="false" data-dot="10"></button><button aria-label="Campanha 12" aria-pressed="false" data-dot="11"></button></div><button id="hero-pause" class="hero-pause" aria-label="Pausar campanhas">Ⅱ</button></div>
   </section>
   <section class="quick-links shell" aria-label="Seleções de produtos">
     <button class="quick-card quick-peach" data-action="offers"><span>Economize</span><strong>Ofertas do dia</strong><span class="quick-arrow">→</span></button>

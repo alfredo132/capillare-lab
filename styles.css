@@ -94,3 +94,65 @@ html{scroll-padding-top:180px}
  .campaign-selection .hero-cta{padding:7px 11px;font-size:11px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.campaign-product{transition:none}}
+
+/* As imagens das campanhas são exibidas inteiras, sem cortar textos nem modelos. */
+.hero-slide.campaign-original{background:var(--original-bg,#fff)}
+.original-cream{--original-bg:#fbf7f1}
+.original-wella{--original-bg:#ff290b}
+.original-sleek{--original-bg:#fbf9ff}
+.original-vitamino{--original-bg:#050505}
+.original-metal{--original-bg:#fff}
+.campaign-original .campaign-image-link img{inset:0;transform:none;width:100%;height:100%;min-height:0;max-width:100%;object-fit:contain;object-position:center}
+.hero-dots{gap:7px;flex-wrap:wrap;justify-content:center}
+.hero-controls{max-width:100%}
+@media(max-width:420px){.hero-dots{gap:5px}.hero-dots button{width:6px;height:6px}.hero-dots [aria-pressed=true]{width:18px}}
+/* Quatro temas provisórios; a terceira cor é usada apenas em detalhes. */
+:root[data-theme="flamingo"]{--theme-main:#fc8eac;--theme-secondary:#65324b;--theme-detail:#2349f5;--theme-deep:#65324b;--theme-tint:#fce7ee;--theme-pale:#fff4f7;--theme-contrast:#451f36;--paper:#fff9fb;--line:#f0dce4;--muted:#796570;--ink:#29242a}
+:root[data-theme="green"]{--theme-main:#315540;--theme-secondary:#e8ddcc;--theme-detail:#e34234;--theme-deep:#315540;--theme-tint:#e8ddcc;--theme-pale:#f7f3ed;--theme-contrast:#274334;--paper:#fbf9f4;--line:#e4ddcf;--muted:#657264;--ink:#263128}
+:root[data-theme="carbon"]{--theme-main:#232727;--theme-secondary:#e2e5e6;--theme-detail:#c9ff24;--theme-deep:#232727;--theme-tint:#e2e5e6;--theme-pale:#f3f5f5;--theme-contrast:#232727;--paper:#f7f8f8;--line:#dce0e1;--muted:#626a6c;--ink:#222727}
+:root[data-theme="milk"]{--theme-main:#fff9ed;--theme-secondary:#573b32;--theme-detail:#9c2546;--theme-deep:#573b32;--theme-tint:#eee1d5;--theme-pale:#fff9ed;--theme-contrast:#573b32;--paper:#fdfaf3;--line:#e9e0d4;--muted:#796a5e;--ink:#332b28}
+:root[data-theme]{--green:var(--theme-deep);--green-dark:var(--theme-deep);--accent:var(--theme-deep)}
+.site-header{background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.announcement{background:#fff;color:#282828}
+.searchbox{background:var(--theme-pale);border-color:var(--line)}
+.searchbox:focus-within{border-color:var(--theme-deep);box-shadow:0 0 0 2px var(--theme-tint)}
+.main-nav>button{color:var(--theme-contrast)}
+.main-nav .nav-accent{color:var(--theme-deep);font-weight:750}
+.main-nav .offer-chip{background:var(--theme-tint);color:var(--theme-contrast);animation:theme-offers 5s ease-in-out infinite}
+@keyframes theme-offers{0%,100%{background:var(--theme-tint);color:var(--theme-contrast)}50%{background:var(--theme-deep);color:#fff}}
+.quick-card{background:var(--theme-pale);color:var(--theme-contrast);border:1px solid var(--line)}
+.quick-card:nth-child(2n+1){background:var(--theme-tint)}
+.quick-card>span:first-child{color:var(--theme-contrast)}
+.quick-card .quick-arrow{color:var(--theme-deep)}
+.discount-badge{background:var(--theme-tint);color:var(--theme-contrast)}
+.favorite-toggle{color:var(--theme-deep);border-color:var(--line)}
+.favorite-toggle.active{background:var(--theme-pale);color:var(--theme-deep)}
+.favorite-toggle.active svg{fill:var(--theme-deep);stroke:var(--theme-deep)}
+.hero-dots [aria-pressed=true]{background:var(--theme-deep);box-shadow:inset 0 -2px var(--theme-detail)}
+.rail-progress span{background:var(--theme-detail)}
+.counter{background:var(--theme-deep);color:#fff;border:1px solid var(--theme-detail)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--theme-detail);outline-offset:3px}
+footer{background:var(--theme-deep)}
+footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color:#f5f2ef}
+.theme-picker{position:relative;z-index:50;flex-shrink:0}
+.theme-trigger{list-style:none;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 11px;border-radius:8px;border:1px solid var(--theme-deep);background:var(--theme-pale);color:var(--theme-deep);font-weight:650;font-size:12px;cursor:pointer;line-height:1.2}
+.theme-trigger::-webkit-details-marker{display:none}
+.theme-trigger-swatch{height:16px;width:16px;flex-shrink:0;border:1px solid #0002;border-radius:50%;background:conic-gradient(var(--theme-main) 0 40%,var(--theme-secondary) 40% 80%,var(--theme-detail) 80% 100%)}
+.theme-caret{font-size:13px}
+.theme-picker[open] .theme-trigger{background:var(--theme-tint)}
+.theme-menu{position:absolute;right:0;top:calc(100% + 8px);width:336px;max-width:calc(100vw - 26px);background:#fff;border-radius:12px;box-shadow:0 14px 44px #23162826;border:1px solid var(--line);padding:9px;display:grid;gap:4px;color:#272427;z-index:60}
+.theme-menu-heading{font-size:12px;font-weight:650;padding:8px 9px 6px}
+.palette-option{background:#fff;border:1px solid transparent;display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:8px;text-align:left;width:100%;color:#302b2d}
+.palette-option:hover{background:#f7f5f5}
+.palette-option[aria-pressed=true]{background:var(--theme-pale);border-color:var(--theme-deep)}
+.palette-swatches{display:flex;gap:3px;flex-shrink:0}
+.palette-swatches i{display:block;width:19px;height:28px;background:var(--swatch);border:1px solid #0002;border-radius:4px}
+.palette-swatches i:last-child{width:10px}
+.palette-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.palette-text strong{font-size:12px;font-weight:650}
+.palette-text small{font-size:10px;color:#70696d}
+.palette-check{font-size:15px;color:var(--theme-deep);visibility:hidden}
+.palette-option[aria-pressed=true] .palette-check{visibility:visible}
+@media(max-width:1100px){.header-actions{gap:12px}.theme-trigger{padding:8px}}
+@media(max-width:760px){.header-actions{gap:9px}.theme-trigger{padding:7px;font-size:11px;gap:5px}.theme-caret{display:none}.theme-trigger-swatch{width:13px;height:13px}.theme-menu{right:-65px;width:300px}.theme-menu .palette-option{padding:9px 6px}.palette-swatches i{width:17px;height:26px}.palette-swatches i:last-child{width:9px}}
+@media(prefers-reduced-motion:reduce){.main-nav .offer-chip{animation:none}}
