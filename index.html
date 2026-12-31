@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf9f6">
+<title>Capillare Lab — Beleza e cuidados para o cabelo</title>
+<meta name="description" content="Cuidados capilares, produtos profissionais e beleza asiática. Explore tratamentos, máscaras, óleos e kits.">
+<link rel="icon" href="assets/capillare-lab-logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<div class="announcement" aria-live="off"><button id="announcement-prev" aria-label="Mensagem anterior" class="announcement-arrow">‹</button><span id="announcement-text">Descubra os cuidados capilares que fazem a diferença.</span><button id="announcement-next" aria-label="Próxima mensagem" class="announcement-arrow">›</button></div>
+<header class="site-header" id="header">
+  <div class="header-main shell">
+    <a class="wordmark" href="#inicio" aria-label="Capillare Lab — início"><span class="logo-frame"><img class="brand-logo" src="assets/capillare-lab-logo.png" alt="Capillare Lab"></span></a>
+    <form class="searchbox" id="header-search" role="search"><label class="sr-only" for="search-input">Buscar produtos</label><input id="search-input" type="search" autocomplete="off" placeholder="O que você procura hoje?"><button aria-label="Buscar" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg></button><div class="search-suggestions" id="search-suggestions" hidden></div></form>
+    <div class="header-actions"><button class="header-action" id="favorites-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 8.4c0 4.6-8.8 9.7-8.8 9.7s-8.8-5.1-8.8-9.7a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z" stroke-linejoin="round"/></svg><span>Favoritos</span><b id="favorites-count" class="counter" hidden>0</b></button><button class="header-action bag-button" id="bag-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.8" y="7.8" width="14.4" height="13.2" rx="2.4"/><path d="M8.3 9V6a3.7 3.7 0 1 1 7.4 0v3" stroke-linecap="round"/></svg><span>Sacola</span><b id="bag-count" class="counter">0</b></button></div>
+  </div>
+  <nav id="navigation" class="main-nav shell" aria-label="Categorias">
+    <button class="offer-chip" data-action="offers" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z" stroke-linejoin="round"/></svg> Ofertas</button>
+    <button data-category="Shampoo">Shampoos</button><button data-category="Máscara">Máscaras</button><button data-category="Condicionador">Condicionadores</button><button data-category="Tratamento">Tratamentos</button><button data-category="Óleo">Óleos & séruns</button><button data-category="Kit">Kits</button><button data-action="asian" class="nav-accent">Beleza asiática</button><button data-action="brands">Marcas <span>⌄</span></button>
+  </nav>
+  <div class="brand-panel shell" id="brand-panel" hidden aria-label="Todas as marcas"><div class="brand-panel-top"><h2>Encontre sua marca</h2><button type="button" class="icon-button" id="brand-panel-close" aria-label="Fechar marcas">×</button></div><div id="brand-panel-list" class="brand-panel-list"></div></div>
+</header>
+<main id="main">
+  <div id="inicio"></div>
+  <section class="hero shell" aria-label="Campanhas de destaque" aria-roledescription="carrossel">
+    <div class="hero-track" id="hero-track">
+      <article class="hero-slide active campaign-full campaign-models" data-slide="0" aria-hidden="false">
+        <button class="campaign-image-link" type="button" data-brand="L'Oréal Professionnel" aria-label="Explorar produtos L'Oréal Professionnel">
+          <img src="assets/campanhas/loreal-modelos-referencia.png" alt="L'Oréal Professionnel Paris: três modelos com cabelos ondulados, lisos e crespos." fetchpriority="high">
+        </button>
+        <div class="campaign-caption"><span>Cuidados profissionais para cada tipo de cabelo</span><button class="campaign-link" data-brand="L'Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-full campaign-promo" data-slide="1" aria-hidden="true" inert>
+        <button class="campaign-image-link" type="button" data-brand="L'Oréal Professionnel" aria-label="Ver seleção L'Oréal Professionnel (imagem promocional de referência, não ativa)">
+          <img src="assets/campanhas/loreal-mini-mascaras-referencia.png" alt="Campanha de referência L'Oréal Professionnel com mini máscaras Absolut Repair e Pro Longer." loading="lazy">
+        </button>
+        <div class="campaign-caption promo-caption"><span>Exemplo de campanha — brinde ainda não confirmado</span><button class="campaign-link" data-brand="L'Oréal Professionnel">Ver seleção <span>→</span></button></div>
+      </article>
+      <article class="hero-slide campaign-wella" data-slide="2" aria-hidden="true" inert>
+        <div class="hero-content"><span class="hero-kicker"><i></i> WELLA PROFESSIONALS</span><h2>Oil Reflections.<br><em>Brilho de salão.</em></h2><p>Conheça a linha profissional: shampoo, máscara e óleo capilar.</p><button class="hero-cta" data-brand="Wella Professionals">Descobrir Wella <span>→</span></button></div>
+        <div class="wella-packshots" aria-label="Produtos reais Wella Oil Reflections">
+          <img class="wella-shampoo" src="assets/produtos/48195.webp" alt="Wella Oil Reflections Shampoo 250 ml" loading="lazy">
+          <img class="wella-mask" src="assets/produtos/48202.webp" alt="Wella Oil Reflections Máscara 500 ml" loading="lazy">
+          <img class="wella-oil" src="assets/produtos/48198.webp" alt="Wella Oil Reflections Óleo 100 ml" loading="lazy">
+        </div>
+      </article>
+    </div>
+    <button class="hero-arrow hero-prev" id="hero-prev" aria-label="Campanha anterior">‹</button><button class="hero-arrow hero-next" id="hero-next" aria-label="Próxima campanha">›</button>
+    <div class="hero-controls"><div id="hero-dots" class="hero-dots" aria-label="Selecionar campanha"><button aria-label="Campanha 1" aria-pressed="true" data-dot="0"></button><button aria-label="Campanha 2" aria-pressed="false" data-dot="1"></button><button aria-label="Campanha 3" aria-pressed="false" data-dot="2"></button></div><button id="hero-pause" class="hero-pause" aria-label="Pausar campanhas">Ⅱ</button></div>
+  </section>
+  <section class="quick-links shell" aria-label="Seleções de produtos">
+    <button class="quick-card quick-peach" data-action="offers"><span>Economize</span><strong>Ofertas do dia</strong><span class="quick-arrow">→</span></button>
+    <button class="quick-card quick-cream" data-brand="Wella Professionals"><span>Seu ritual profissional</span><strong>Wella Professionals</strong><span class="quick-arrow">→</span></button>
+    <button class="quick-card quick-lilac" data-action="asian"><span>Japão & Coreia</span><strong>Beleza asiática</strong><span class="quick-arrow">→</span></button>
+    <button class="quick-card quick-green" data-category="Kit"><span>Monte sua rotina</span><strong>Kits de cuidados</strong><span class="quick-arrow">→</span></button>
+  </section>
+  <div class="shell showcases" id="showcases">
+    <section id="featured" class="showcase" aria-label="Em destaque"><div class="section-head"><div><h2>Favoritos de cabelo</h2><p>Uma seleção de cuidados para a sua rotina.</p></div><button data-action="all" class="see-all">Ver todos <span>→</span></button></div><div class="rail-frame"><button class="rail-arrow rail-prev" aria-label="Produtos anteriores">‹</button><div class="product-rail" id="featured-rail"></div><button class="rail-arrow rail-next" aria-label="Próximos produtos">›</button></div><div class="rail-progress" aria-hidden="true"><span></span></div></section>
+    <section id="wella" class="showcase" aria-label="Wella Professionals"><div class="section-head"><div><span class="section-eyebrow">CUIDADOS DE SALÃO</span><h2>Wella Professionals</h2><p>Da reparação aos óleos que deixam os fios radiantes.</p></div><button data-brand="Wella Professionals" class="see-all">Ver toda a marca <span>→</span></button></div><div class="rail-frame"><button class="rail-arrow rail-prev" aria-label="Produtos Wella anteriores">‹</button><div class="product-rail" id="wella-rail"></div><button class="rail-arrow rail-next" aria-label="Próximos produtos Wella">›</button></div><div class="rail-progress" aria-hidden="true"><span></span></div></section>
+    <section id="asian" class="showcase" aria-label="Beleza asiática"><div class="section-head"><div><span class="section-eyebrow">K-BEAUTY & J-BEAUTY</span><h2>Queridinhos asiáticos</h2><p>Cuidados capilares descobertos pelo mundo.</p></div><button data-action="asian" class="see-all">Ver seleção <span>→</span></button></div><div class="rail-frame"><button class="rail-arrow rail-prev" aria-label="Produtos asiáticos anteriores">‹</button><div class="product-rail" id="asian-rail"></div><button class="rail-arrow rail-next" aria-label="Próximos produtos asiáticos">›</button></div><div class="rail-progress" aria-hidden="true"><span></span></div></section>
+    <section id="deals" class="showcase" aria-label="Ofertas"><div class="section-head"><div><span class="section-eyebrow">PREÇOS DO CATÁLOGO</span><h2>Encontre sua próxima oferta</h2><p>Destaques com descontos registrados na pesquisa.</p></div><button data-action="offers" class="see-all">Ver ofertas <span>→</span></button></div><div class="rail-frame"><button class="rail-arrow rail-prev" aria-label="Ofertas anteriores">‹</button><div class="product-rail" id="deals-rail"></div><button class="rail-arrow rail-next" aria-label="Próximas ofertas">›</button></div><div class="rail-progress" aria-hidden="true"><span></span></div></section>
+  </div>
+  <section class="catalog shell" id="catalogo" tabindex="-1"><div class="section-head catalog-head"><div><h2 id="catalog-title">Todos os produtos</h2><p id="catalog-subtitle">Encontre o cuidado certo para o seu cabelo.</p></div><span class="catalog-count" id="catalog-count" aria-live="polite">Carregando catálogo...</span></div>
+    <div class="catalog-tools" hidden><label class="filter-search"><span>Buscar</span><input id="catalog-search" type="search" placeholder="Nome, linha ou SKU"></label><label><span>Marca</span><select id="filter-brand"><option value="">Todas as marcas</option></select></label><label><span>Categoria</span><select id="filter-category"><option value="">Todas</option></select></label><label><span>Disponibilidade</span><select id="filter-status"><option value="all">Todas</option><option value="available">Disponível na pesquisa</option><option value="unavailable">Indisponível</option></select></label><label><span>Ordenar por</span><select id="filter-sort"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="discount">Maior desconto</option><option value="review">Mais avaliados</option><option value="az">Nome A–Z</option></select></label><button id="clear-filters" class="text-button">Limpar</button></div>
+    <div class="active-filter" id="active-filter" hidden><span id="active-filter-label"></span><button id="remove-mode" aria-label="Remover seleção">×</button></div><div class="product-grid" id="catalog-grid" aria-busy="true"></div><div id="catalog-empty" class="empty-state" hidden><h3>Nenhum produto encontrado</h3><p>Tente buscar outro nome ou limpar os filtros.</p><button class="primary-button" data-action="all">Ver todos</button></div><button id="load-more" class="load-more" hidden>Carregar mais produtos <span>↓</span></button>
+  </section>
+</main>
+<footer><div class="shell footer-layout"><div><a class="wordmark footer-brand" href="#inicio"><span class="logo-frame"><img class="brand-logo" src="assets/capillare-lab-logo.png" alt="Capillare Lab"></span></a><p>Cuidados capilares profissionais e descobertas de beleza.</p></div><div><h3>Explore</h3><button data-action="offers">Ofertas</button><button data-brand="Wella Professionals">Wella Professionals</button><button data-action="asian">Beleza asiática</button></div><div><h3>Catálogo</h3><button data-action="all">Todos os produtos</button><button data-action="brands">Marcas</button><button id="footer-favorites">Favoritos</button></div><div class="footer-note"><h3>Loja em desenvolvimento</h3><p>Campanhas provisórias. Preços, avaliações e disponibilidade baseados na pesquisa de 30/12/2026; não são ofertas em tempo real. Pagamentos não habilitados.</p></div></div><div class="shell footer-bottom">© 2026 Capillare Lab — demonstração de loja.</div></footer>
+<dialog id="product-dialog" class="product-dialog"><button class="dialog-close icon-button" id="close-product" aria-label="Fechar detalhes">×</button><div id="product-detail"></div></dialog>
+<dialog id="drawer" class="drawer"><div class="drawer-header"><h2 id="drawer-title">Minha sacola</h2><button id="close-drawer" class="icon-button" aria-label="Fechar">×</button></div><div id="drawer-body"></div><div id="drawer-footer"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><div class="shell empty-state">Ative o JavaScript para navegar pelo catálogo.</div></noscript>
+<script src="data/produtos.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
