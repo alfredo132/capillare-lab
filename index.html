@@ -8,7 +8,7 @@
 <meta name="description" content="Cuidados capilares, produtos profissionais e beleza asiática. Explore tratamentos, máscaras, óleos e kits.">
 <link rel="icon" href="assets/capillare-lab-logo.png" type="image/png">
 <script>const h=new URLSearchParams(location.search).get("cabecalho");if(["compacto","editorial","boutique"].includes(h))document.documentElement.dataset.headerLayout=h;else if(h==="atual")delete document.documentElement.dataset.headerLayout;</script>
-<link rel="stylesheet" href="styles.css?v=20270101-home24">
+<link rel="stylesheet" href="styles.css?v=20270101-home25">
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -28,6 +28,7 @@
 </header>
 <main id="main">
 <div id="storefront">
+<div id="home-content">
   <div id="inicio"></div>
   <section class="hero shell" aria-label="Campanhas de destaque" aria-roledescription="carrossel">
     <div class="hero-track" id="hero-track">
@@ -132,7 +133,30 @@
     <section id="asian" class="showcase home-showcase home-showcase--paired" aria-label="Queridinhos asiáticos"><div class="section-head home-section-head"><div><h2>Queridinhos asiáticos</h2></div><button type="button" data-action="asian" class="see-all">Ver seleção <span aria-hidden="true">→</span></button></div><div class="home-paired-rail"><button type="button" class="home-editorial-ad home-ad-asian" data-action="asian"><span class="editorial-ad-brand">J-BEAUTY &amp; K-BEAUTY</span><strong>Descobertas<br>asiáticas.</strong><div class="editorial-ad-image editorial-ad-duo"><img src="campaigns/products/MP357747.webp" alt="Máscara Fino Premium Touch" loading="lazy" decoding="async"><img src="campaigns/products/20080453.webp" alt="Sérum capilar &amp;honey Melty Moist Repair" loading="lazy" decoding="async"></div><span class="editorial-ad-cta">Explore a seleção <span aria-hidden="true">→</span></span></button><div class="rail-frame"><div class="product-rail" id="asian-rail" tabindex="0" aria-label="Produtos em destaque"></div></div></div><div class="home-rail-controls" aria-label="Navegação da vitrine"><button type="button" class="rail-arrow rail-prev" aria-label="Produtos anteriores" aria-controls="asian-rail">‹</button><div class="rail-pages" aria-label="Páginas da vitrine"></div><button type="button" class="rail-arrow rail-next" aria-label="Próximos produtos" aria-controls="asian-rail">›</button></div></section>
     <section id="featured" class="showcase home-showcase" aria-label="Favoritos de cabelo"><div class="section-head home-section-head"><div><h2>Favoritos de cabelo</h2></div><button type="button" data-action="all" class="see-all">Ver todos os produtos <span aria-hidden="true">→</span></button></div><div class="rail-frame"><div class="product-rail" id="featured-rail" tabindex="0" aria-label="Produtos em destaque"></div></div><div class="home-rail-controls" aria-label="Navegação da vitrine"><button type="button" class="rail-arrow rail-prev" aria-label="Produtos anteriores" aria-controls="featured-rail">‹</button><div class="rail-pages" aria-label="Páginas da vitrine"></div><button type="button" class="rail-arrow rail-next" aria-label="Próximos produtos" aria-controls="featured-rail">›</button></div></section>
   </div>
-  <section class="catalog shell" id="catalogo" tabindex="-1"><div class="section-head catalog-head"><div><h2 id="catalog-title">Todos os produtos</h2><p id="catalog-subtitle">Encontre o cuidado certo para o seu cabelo.</p></div><span class="catalog-count" id="catalog-count" aria-live="polite">Carregando catálogo...</span></div>
+  <section class="shell home-discovery" id="descobrir" aria-label="Explore por categoria">
+    <h2>Encontre seu próximo cuidado</h2>
+    <div class="discovery-grid">
+      <button class="discovery-card discovery-shampoo" type="button" data-category="Shampoo">
+        <span class="discovery-visual"><img src="assets/produtos/52095.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="discovery-copy"><strong>Shampoos</strong><span class="discovery-cta">Explorar <span aria-hidden="true">→</span></span></span>
+      </button>
+      <button class="discovery-card discovery-mask" type="button" data-category="Máscara">
+        <span class="discovery-visual"><img src="campaigns/products/48202.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="discovery-copy"><strong>Máscaras</strong><span class="discovery-cta">Explorar <span aria-hidden="true">→</span></span></span>
+      </button>
+      <button class="discovery-card discovery-oil" type="button" data-category="Óleo">
+        <span class="discovery-visual"><img src="assets/produtos/3543.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="discovery-copy"><strong>Óleos &amp; séruns</strong><span class="discovery-cta">Explorar <span aria-hidden="true">→</span></span></span>
+      </button>
+      <button class="discovery-card discovery-asian" type="button" data-action="asian">
+        <span class="discovery-visual"><img src="campaigns/products/KIT007594.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="discovery-copy"><strong>Beleza asiática</strong><span class="discovery-cta">Explorar <span aria-hidden="true">→</span></span></span>
+      </button>
+    </div>
+    <p class="discovery-intro">Dos cuidados diários aos rituais profissionais, descubra produtos para o seu cabelo na Capillare Lab.</p>
+  </section>
+</div>
+  <section class="catalog shell" id="catalogo" tabindex="-1" hidden><nav class="catalog-breadcrumb" aria-label="Caminho do catálogo"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span id="catalog-breadcrumb-label">Catálogo</span></nav><div class="section-head catalog-head"><div><h2 id="catalog-title">Todos os produtos</h2><p id="catalog-subtitle">Encontre o cuidado certo para o seu cabelo.</p></div><span class="catalog-count" id="catalog-count" aria-live="polite">Carregando catálogo...</span></div>
     <div class="catalog-tools" hidden><label class="filter-search"><span>Buscar</span><input id="catalog-search" type="search" placeholder="Nome, linha ou SKU"></label><label><span>Marca</span><select id="filter-brand"><option value="">Todas as marcas</option></select></label><label><span>Categoria</span><select id="filter-category"><option value="">Todas</option></select></label><label><span>Disponibilidade</span><select id="filter-status"><option value="all">Todas</option><option value="available">Disponível na pesquisa</option><option value="unavailable">Indisponível</option></select></label><label><span>Ordenar por</span><select id="filter-sort"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="discount">Maior desconto</option><option value="review">Mais avaliados</option><option value="az">Nome A–Z</option></select></label><button id="clear-filters" class="text-button">Limpar</button></div>
     <div class="active-filter" id="active-filter" hidden><span id="active-filter-label"></span><button id="remove-mode" aria-label="Remover seleção">×</button></div><div class="product-grid" id="catalog-grid" aria-busy="true"></div><div id="catalog-empty" class="empty-state" hidden><h3>Nenhum produto encontrado</h3><p>Tente buscar outro nome ou limpar os filtros.</p><button class="primary-button" data-action="all">Ver todos</button></div><button id="load-more" class="load-more" hidden>Carregar mais produtos <span>↓</span></button>
   </section>
@@ -145,6 +169,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><div class="shell empty-state">Ative o JavaScript para navegar pelo catálogo.</div></noscript>
 <script src="data/produtos.js" defer></script>
-<script src="app.js?v=20270101-home24" defer></script>
+<script src="app.js?v=20270101-home25" defer></script>
 </body>
 </html>

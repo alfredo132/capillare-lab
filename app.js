@@ -777,11 +777,24 @@ function syncProductRoute(){
     let sku;try{sku=decodeURIComponent(hash.slice(9))}catch{return}
     const p=productsBySku.get(sku);
     if(p){if(currentDetail!==p.id)openDetail(p.id,{historyMode:'none'});return}
-    leaveProductPage(true);notify('Produto não encontrado.');return;
+    leaveProductPage();showHome();notify('Produto não encontrado.');return;
   }
-  const wasDetail=!!currentDetail;leaveProductPage(wasDetail&&hash!=='#inicio'&&hash!=='#catalogo'&&hash!=='#sobre-capillare');
-  if(wasDetail&&hash==='#inicio')window.scrollTo({top:0,behavior:'instant'});
-  if(wasDetail&&(hash==='#catalogo'||hash==='#sobre-capillare'))requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+  if(hash==='#catalogo'||hash.startsWith('#catalogo?')){
+    const params=new URLSearchParams(hash.split('?')[1]||'');
+    const next={mode:params.get('modo')||'all',state:{}};
+    for(const [key,param] of Object.entries(catalogRouteParams))if(params.has(param))next.state[key]=params.get(param);
+    if(currentDetail||$('catalogo').hidden||catalogHash()!==hash)showCatalog(next,{historyMode:'none',focus:false});
+    return;
+  }
+  const wasDetail=!!currentDetail,wasCatalog=!$('catalogo').hidden;
+  leaveProductPage();showHome();
+  if(wasDetail&&(!hash||(!wasCatalog&&hash!=='#inicio'&&hash!=='#sobre-capillare'))){
+    requestAnimationFrame(()=>window.scrollTo({top:storefrontScroll,behavior:'instant'}));
+  }else if(hash==='#inicio'||(!hash&&wasCatalog)){
+    window.scrollTo({top:0,behavior:'instant'});
+  }else if(hash&&(wasDetail||wasCatalog)){
+    requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+  }
 }
 window.addEventListener('popstate',syncProductRoute);
 window.addEventListener('hashchange',syncProductRoute);
@@ -807,9 +820,43 @@ function byDiscount(a,b){return (num(b.desconto_percentual)||0)-(num(a.desconto_
 function sortProducts(items,order){const comparePrice=(a,b,desc)=>{let x=available(a)?price(a):null,y=available(b)?price(b):null;return x===null?(y===null?0:1):y===null?-1:desc?y-x:x-y};if(order==='low')items.sort((a,b)=>comparePrice(a,b,false));else if(order==='high')items.sort((a,b)=>comparePrice(a,b,true));else if(order==='discount')items.sort((a,b)=>byDiscount(a,b));else if(order==='review')items.sort(byReview);else if(order==='az')items.sort((a,b)=>a.produto.localeCompare(b.produto,'pt-BR'));else items.sort((a,b)=>Number(available(b))-Number(available(a))||Number(!!b.kit_proprio)-Number(!!a.kit_proprio)||byReview(a,b)||a.produto.localeCompare(b.produto,'pt-BR'));return items}
 function categoryMatches(p,category){return !category||(category==='Óleo'?['Óleo','Sérum'].includes(p.categoria):p.categoria===category)}
 function computeFiltered(){const q=norm(state.query.trim());filtered=products.filter(p=>(!state.brand||p.marca===state.brand)&&categoryMatches(p,state.category)&&(state.status==='all'||(state.status==='available'?available(p):!available(p)))&&(mode!=='asian'||asianBrands.has(p.marca))&&(mode!=='offers'||available(p)&&num(p.desconto_percentual)!==null&&p.desconto_percentual>0)&&(mode!=='exclusive'||p.kit_proprio)&&findMatches(q,p));sortProducts(filtered,state.sort);visible=30}
-function renderCatalog({recompute=true}={}){if(recompute)computeFiltered();const shown=filtered.slice(0,visible);$('catalog-grid').innerHTML=shown.map(card).join('');$('catalog-grid').setAttribute('aria-busy','false');$('catalog-count').textContent=filtered.length.toLocaleString('pt-BR')+' produto'+(filtered.length===1?'':'s')+' · '+shown.length.toLocaleString('pt-BR')+' exibidos';$('catalog-empty').hidden=shown.length>0;$('load-more').hidden=shown.length>=filtered.length;const label=state.brand&&state.category?state.brand+' · '+(state.category==='Óleo'?'Óleos & séruns':state.category):mode==='asian'?(state.brand||'Beleza asiática'):mode==='offers'?'Ofertas':mode==='exclusive'?'Kits Capillare Lab':state.brand||state.category||'Todos os produtos';$('catalog-title').textContent=state.query?'Resultados para “'+state.query+'”':label;$('catalog-subtitle').textContent=mode==='offers'?'Descontos conforme a pesquisa de catálogo.':mode==='asian'?'Seleção de marcas japonesas e coreanas.':mode==='exclusive'?'Rotinas de três produtos selecionadas pela Capillare Lab.':'Explore produtos, marcas e rotinas capilares.';$('active-filter').hidden=mode==='all';$('active-filter-label').textContent=mode==='asian'?'Marcas asiáticas':mode==='exclusive'?'Kits Capillare Lab':'Produtos com desconto';refreshCounts()}
+function categoryTitle(category){return ({Shampoo:"Shampoos",Máscara:"Máscaras",Condicionador:"Condicionadores",Tratamento:"Tratamentos",Óleo:"Óleos & séruns",Sérum:"Séruns",Kit:"Kits"})[category]||category}
+function renderCatalog({recompute=true}={}){if(recompute)computeFiltered();const shown=filtered.slice(0,visible);$('catalog-grid').innerHTML=shown.map(card).join('');$('catalog-grid').setAttribute('aria-busy','false');$('catalog-count').textContent=filtered.length.toLocaleString('pt-BR')+' produto'+(filtered.length===1?'':'s')+' · '+shown.length.toLocaleString('pt-BR')+' exibidos';$('catalog-empty').hidden=shown.length>0;$('load-more').hidden=shown.length>=filtered.length;const label=state.brand&&state.category?state.brand+' · '+categoryTitle(state.category):mode==='asian'?(state.brand||'Beleza asiática'):mode==='offers'?'Ofertas':mode==='exclusive'?'Kits Capillare Lab':state.brand||categoryTitle(state.category)||'Todos os produtos';$('catalog-title').textContent=state.query?'Resultados para “'+state.query+'”':label;$('catalog-subtitle').textContent=mode==='offers'?'Descontos conforme a pesquisa de catálogo.':mode==='asian'?'Seleção de marcas japonesas e coreanas.':mode==='exclusive'?'Rotinas de três produtos selecionadas pela Capillare Lab.':'Explore produtos, marcas e rotinas capilares.';$('active-filter').hidden=mode==='all';$('active-filter-label').textContent=mode==='asian'?'Marcas asiáticas':mode==='exclusive'?'Kits Capillare Lab':'Produtos com desconto';refreshCounts()}
 function syncFields(){const q=state.query;$('catalog-search').value=q;$('search-input').value=q;$('filter-brand').value=state.brand;$('filter-category').value=state.category;$('filter-status').value=state.status;$('filter-sort').value=state.sort}
-function showCatalog(next={}){if(currentDetail){leaveProductPage();history.pushState(null,'','#catalogo')}mode=next.mode||'all';Object.assign(state,{query:'',brand:'',category:'',status:'all',sort:'relevance'},next.state||{});if(mode==='offers'&&!next.state?.sort)state.sort='discount';syncFields();renderCatalog();hideSuggestions();closeBrandPanel();const target=$('catalogo');target.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});target.focus({preventScroll:true})}
+const catalogRouteParams={query:'busca',brand:'marca',category:'categoria',status:'status',sort:'ordem'};
+const catalogDefaults={query:'',brand:'',category:'',status:'all',sort:'relevance'};
+function catalogHash(){
+  const params=new URLSearchParams();
+  if(mode!=='all')params.set('modo',mode);
+  for(const [key,param] of Object.entries(catalogRouteParams))if(state[key]!==catalogDefaults[key])params.set(param,state[key]);
+  const query=params.toString();return '#catalogo'+(query?'?'+query:'');
+}
+function persistCatalogRoute(historyMode='replace'){
+  const hash=catalogHash();
+  if(location.hash!==hash&&historyMode!=='none')history[historyMode==='push'?'pushState':'replaceState']({capillareCatalog:true},'',hash);
+}
+function showHome(){
+  $('storefront').hidden=false;$('home-content').hidden=false;$('catalogo').hidden=true;
+  document.body.classList.remove('catalog-page-active');document.title=productSiteTitle;
+  $('search-input').value='';hideSuggestions();
+}
+function showCatalog(next={},{historyMode='push',focus=true}={}){
+  if(currentDetail)leaveProductPage();
+  mode=['all','asian','offers','exclusive'].includes(next.mode)?next.mode:'all';
+  Object.assign(state,catalogDefaults,next.state||{});
+  if(mode==='offers'&&!next.state?.sort)state.sort='discount';
+  if(state.brand&&!brands.has(state.brand))state.brand='';
+  if(state.category&&!categories.has(state.category)&&state.category!=='Óleo')state.category='';
+  if(!['all','available','unavailable'].includes(state.status))state.status='all';
+  if(!['relevance','low','high','discount','review','az'].includes(state.sort))state.sort='relevance';
+  persistCatalogRoute(historyMode);syncFields();
+  $('storefront').hidden=false;$('home-content').hidden=true;$('catalogo').hidden=false;
+  document.body.classList.add('catalog-page-active');
+  renderCatalog();hideSuggestions();closeBrandPanel();
+  const title=$('catalog-title').textContent;$('catalog-breadcrumb-label').textContent=title;document.title=title+' | Capillare Lab';
+  window.scrollTo({top:0,behavior:'instant'});updateCompactHeader();
+  if(focus)$('catalogo').focus({preventScroll:true});
+}
 // Vitrines editoriais: páginas de produtos com navegação por setas, toque e indicadores.
 function renderRail(id,items,options={}){
   const rail=$(id),section=rail.closest('.showcase'),controls=qs('.home-rail-controls',section),prev=qs('.rail-prev',controls),next=qs('.rail-next',controls),dots=qs('.rail-pages',controls);
@@ -962,8 +1009,8 @@ updateCompactHeader();
 let suggestionDelay;const sugg=$('search-suggestions');function hideSuggestions(){sugg.hidden=true;clearTimeout(suggestionDelay)}
 function renderSuggestions(){const input=$('search-input'),query=norm(input.value.trim());if(query.length<2){hideSuggestions();return}const matches=products.filter(p=>findMatches(query,p)).sort((a,b)=>Number(available(b))-Number(available(a))||byReview(a,b)).slice(0,5);sugg.innerHTML=matches.map(p=>'<button class="suggestion" type="button" data-details="'+esc(p.id)+'">'+img(p,{className:'suggestion-image'})+'<span><strong>'+esc(p.produto)+'</strong><small>'+esc(p.marca)+'</small></span></button>').join('')+'<button class="suggestion-all" type="button" id="show-search-results">Ver resultados para “'+esc(input.value.trim())+'”</button>';sugg.hidden=false}
 $('search-input').addEventListener('input',()=>{clearTimeout(suggestionDelay);suggestionDelay=setTimeout(renderSuggestions,120)});$('search-input').addEventListener('focus',()=>{if($('search-input').value.length>=2)renderSuggestions()});$('header-search').addEventListener('submit',e=>{e.preventDefault();showCatalog({state:{query:$('search-input').value.trim()}})});document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))hideSuggestions();if(!e.target.closest('.site-header')&&!e.target.closest('[data-action="brands"]'))closeBrandPanel()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideSuggestions();if(!brandPanel.hidden)closeBrandPanel({restore:true})}});
-for(const [id,key] of [['catalog-search','query'],['filter-brand','brand'],['filter-category','category'],['filter-status','status'],['filter-sort','sort']]){$(id).addEventListener(id==='catalog-search'?'input':'change',()=>{state[key]=$(id).value;if(key==='query')$('search-input').value=state.query;renderCatalog()})}
-$('clear-filters').onclick=()=>showCatalog();$('remove-mode').onclick=()=>{mode='all';renderCatalog()};$('load-more').onclick=()=>{visible+=30;renderCatalog({recompute:false})};$('brand-panel-close').onclick=()=>closeBrandPanel({restore:true});
+for(const [id,key] of [['catalog-search','query'],['filter-brand','brand'],['filter-category','category'],['filter-status','status'],['filter-sort','sort']]){$(id).addEventListener(id==='catalog-search'?'input':'change',()=>{state[key]=$(id).value;if(key==='query')$('search-input').value=state.query;persistCatalogRoute();renderCatalog();$('catalog-breadcrumb-label').textContent=$('catalog-title').textContent;document.title=$('catalog-title').textContent+' | Capillare Lab'})}
+$('clear-filters').onclick=()=>showCatalog();$('remove-mode').onclick=()=>showCatalog({state:{...state}},{historyMode:'replace'});$('load-more').onclick=()=>{visible+=30;renderCatalog({recompute:false})};$('brand-panel-close').onclick=()=>closeBrandPanel({restore:true});
 $('favorites-button').onclick=()=>openDrawer('favorites');$('footer-favorites').onclick=()=>openDrawer('favorites');$('bag-button').onclick=()=>openDrawer('bag');$('close-product').onclick=()=>closeDialog($('product-dialog'));$('close-drawer').onclick=()=>closeDialog($('drawer'));for(const dialog of [$('product-dialog'),$('drawer')])dialog.addEventListener('click',e=>{if(e.target===dialog&&dialog===$('product-dialog'))closeDialog(dialog)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.matches('#navigation [data-nav-menu]')){chooseNavMenu(b,e);return}if(b.hasAttribute('data-menu-all')){goToMenuProducts();return}if(b.hasAttribute('data-menu-brand')){goToMenuProducts(b.dataset.menuBrand);return}if(b.id==='show-search-results'){showCatalog({state:{query:$('search-input').value.trim()}});return}if(b.dataset.details){hideSuggestions();openDetail(b.dataset.details);return}if(b.dataset.favorite){toggleFavorite(b.dataset.favorite);return}if(b.dataset.add){addBag(b.dataset.add);return}if(b.dataset.qty){const id=b.dataset.qty,next=(Number(bag[id])||0)+Number(b.dataset.delta);if(next<=0)delete bag[id];else bag[id]=Math.min(99,next);saveState();renderDrawer();return}if(b.dataset.remove){if(drawerMode==='bag')delete bag[b.dataset.remove];else favorites.delete(b.dataset.remove);saveState();renderDrawer();return}if(b.dataset.brand){showCatalog({state:{brand:b.dataset.brand}});return}if(b.dataset.category){showCatalog({state:{category:b.dataset.category}});return}if(b.dataset.goVitrine){const section=$(b.dataset.goVitrine);if(section){section.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}return}if(b.dataset.action==='offers')showCatalog({mode:'offers'});else if(b.dataset.action==='exclusive')showCatalog({mode:'exclusive'});else if(b.dataset.action==='asian')showCatalog({mode:'asian'});else if(b.dataset.action==='all')showCatalog();else if(b.dataset.action==='brands'){window.scrollTo({top:0,behavior:'instant'});updateCompactHeader();openBrandPanel(navTriggers.find(t=>menuKey(t)==='brands'));qs('[data-menu-all]',brandPanel)?.focus({preventScroll:true})}});
 // Auto-rotating creative and announcement. Pause while interacting and respect reduced motion.
@@ -1023,6 +1070,6 @@ hero.addEventListener('click',e=>{if(suppressHeroClick){e.preventDefault();e.sto
 document.addEventListener('visibilitychange',startHero);
 setSlide(0);startHero();
 const messages=['AS OFERTAS MAIS QUENTES DA TEMPORADA','Descubra os cuidados capilares que fazem a diferença.','Wella Professionals: conheça a seleção de salão.','K-beauty & J-beauty: descubra sua próxima rotina.'];let messageIndex=0;function message(i){messageIndex=(i+messages.length)%messages.length;$('announcement-text').textContent=messages[messageIndex];$('announcement-text').dataset.headline=String(messageIndex===0)};$('announcement-prev').onclick=()=>message(messageIndex-1);$('announcement-next').onclick=()=>message(messageIndex+1);if(!reduced)setInterval(()=>{if(!document.hidden)message(messageIndex+1)},4800);
-async function boot(){try{let data=window.__CATALOG_DATA__;if(!data){const response=await fetch('data/produtos.json');if(!response.ok)throw Error('Não foi possível carregar os dados.');data=await response.json()}if(!Array.isArray(data)||data.length===0)throw Error('O catálogo está vazio.');products=data.map(p=>applyStorePromotion(applySourceRating({...p,id:String(p.id)})));products.push(...makeStoreBundles(products));byId=new Map(products.map(p=>[p.id,p]));buildProductIndexes();for(const p of products){brands.set(p.marca,(brands.get(p.marca)||0)+1);categories.set(p.categoria,(categories.get(p.categoria)||0)+1);searchIndex.set(p.id,norm([p.produto,p.marca,p.sku,p.categoria,p.descricao].join(' ')))}favorites=new Set([...favorites].filter(id=>byId.has(id)));bag=Object.fromEntries(Object.entries(bag).filter(([id,n])=>byId.has(id)&&canAdd(byId.get(id))&&Number.isFinite(Number(n))&&Number(n)>0).map(([id,n])=>[id,Math.min(99,Math.floor(Number(n)))]));fillFilters();if(activeMenu){const trigger=activeMenu;activeMenu=null;openBrandPanel(trigger)}makeShowcases();syncFields();renderCatalog();saveState();document.documentElement.dataset.catalogReady='true';syncProductRoute()}catch(error){console.error(error);$('catalog-count').textContent='Não foi possível carregar o catálogo.';$('catalog-grid').setAttribute('aria-busy','false');$('catalog-grid').innerHTML='<div class="empty-state" style="grid-column:1/-1">O catálogo não pôde ser aberto. Inicie o servidor local com npm run dev.</div>'}}
+async function boot(){try{let data=window.__CATALOG_DATA__;if(!data){const response=await fetch('data/produtos.json');if(!response.ok)throw Error('Não foi possível carregar os dados.');data=await response.json()}if(!Array.isArray(data)||data.length===0)throw Error('O catálogo está vazio.');products=data.map(p=>applyStorePromotion(applySourceRating({...p,id:String(p.id)})));products.push(...makeStoreBundles(products));byId=new Map(products.map(p=>[p.id,p]));buildProductIndexes();for(const p of products){brands.set(p.marca,(brands.get(p.marca)||0)+1);categories.set(p.categoria,(categories.get(p.categoria)||0)+1);searchIndex.set(p.id,norm([p.produto,p.marca,p.sku,p.categoria,p.descricao].join(' ')))}favorites=new Set([...favorites].filter(id=>byId.has(id)));bag=Object.fromEntries(Object.entries(bag).filter(([id,n])=>byId.has(id)&&canAdd(byId.get(id))&&Number.isFinite(Number(n))&&Number(n)>0).map(([id,n])=>[id,Math.min(99,Math.floor(Number(n)))]));fillFilters();if(activeMenu){const trigger=activeMenu;activeMenu=null;openBrandPanel(trigger)}makeShowcases();syncFields();saveState();document.documentElement.dataset.catalogReady='true';syncProductRoute()}catch(error){console.error(error);$('catalog-count').textContent='Não foi possível carregar o catálogo.';$('catalog-grid').setAttribute('aria-busy','false');$('catalog-grid').innerHTML='<div class="empty-state" style="grid-column:1/-1">O catálogo não pôde ser aberto. Inicie o servidor local com npm run dev.</div>'}}
 boot();
 })();
