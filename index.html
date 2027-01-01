@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="flamingo">
+<html lang="pt-BR" data-theme="flamingo" data-header-layout="editorial">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +7,12 @@
 <title>Capillare Lab — Beleza e cuidados para o cabelo</title>
 <meta name="description" content="Cuidados capilares, produtos profissionais e beleza asiática. Explore tratamentos, máscaras, óleos e kits.">
 <link rel="icon" href="assets/capillare-lab-logo.png" type="image/png">
-<script>const h=new URLSearchParams(location.search).get("cabecalho");if(["compacto","editorial","boutique"].includes(h))document.documentElement.dataset.headerLayout=h;</script>
-<link rel="stylesheet" href="styles.css?v=20270101-header-icons15">
+<script>const h=new URLSearchParams(location.search).get("cabecalho");if(["compacto","editorial","boutique"].includes(h))document.documentElement.dataset.headerLayout=h;else if(h==="atual")delete document.documentElement.dataset.headerLayout;</script>
+<link rel="stylesheet" href="styles.css?v=20270101-editorial-hd16">
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
-<div class="announcement" aria-live="off"><button id="announcement-prev" aria-label="Mensagem anterior" class="announcement-arrow">‹</button><span id="announcement-text">Descubra os cuidados capilares que fazem a diferença.</span><button id="announcement-next" aria-label="Próxima mensagem" class="announcement-arrow">›</button></div>
+<div class="announcement" aria-live="off"><button id="announcement-prev" aria-label="Mensagem anterior" class="announcement-arrow">‹</button><span id="announcement-text" data-headline="true">AS OFERTAS MAIS QUENTES DA TEMPORADA</span><button id="announcement-next" aria-label="Próxima mensagem" class="announcement-arrow">›</button></div>
 <header class="site-header" id="header">
   <div class="header-main shell">
     <a class="wordmark" href="#inicio" aria-label="Capillare Lab — início"><span class="logo-frame"><img class="brand-logo" src="assets/capillare-lab-logo.png" alt="Capillare Lab"></span><span class="header-lockup" aria-hidden="true"><span class="header-symbol"><img src="assets/capillare-lab-logo.png" alt=""></span><span class="header-logotype">CAPILLARE<small>LAB</small></span></span></a>
@@ -31,31 +31,31 @@
     <div class="hero-track" id="hero-track">
       <article class="hero-slide active campaign-full campaign-original original-cream" data-slide="0" aria-hidden="false">
         <button class="campaign-image-link" type="button" data-brand="Kérastase" aria-label="Explorar Kérastase">
-          <img src="campaigns/kerastase-gloss-absolu.webp" alt="Modelo com cabelo castanho ondulado e produtos Gloss Absolu Crème da Kérastase." fetchpriority="high">
+          <img src="campaigns/kerastase-gloss-absolu-hd.webp" alt="Modelo com cabelo castanho ondulado e produtos Gloss Absolu Crème da Kérastase." fetchpriority="high">
         </button>
         <div class="campaign-caption"><span>Kérastase · Gloss Absolu Crème</span><button type="button" class="campaign-link" data-brand="Kérastase">Conhecer a marca <span>→</span></button></div>
       </article>
       <article class="hero-slide campaign-full campaign-original original-wella" data-slide="1" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="Wella Professionals" aria-label="Explorar Wella Professionals">
-          <img src="campaigns/wella-professionals.webp" alt="Modelo com cabelo liso verde e campanha Wella Professionals." loading="lazy" decoding="async">
+          <img src="campaigns/wella-professionals-hd.webp" alt="Modelo com cabelo liso verde e campanha Wella Professionals." loading="lazy" decoding="async">
         </button>
         <div class="campaign-caption"><span>Wella Professionals · Encontre sua rotina</span><button type="button" class="campaign-link" data-brand="Wella Professionals">Conhecer a marca <span>→</span></button></div>
       </article>
       <article class="hero-slide campaign-full campaign-original original-sleek" data-slide="2" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
-          <img src="campaigns/loreal-keratin-alpha-sleek.webp" alt="Modelo com cabelos longos em movimento e linha Keratin Alpha Sleek de L’Oréal Professionnel." loading="lazy" decoding="async">
+          <img src="campaigns/loreal-keratin-alpha-sleek-hd.webp" alt="Modelo com cabelos longos em movimento e linha Keratin Alpha Sleek de L’Oréal Professionnel." loading="lazy" decoding="async">
         </button>
         <div class="campaign-caption"><span>L’Oréal Professionnel · Keratin Alpha Sleek</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
       </article>
       <article class="hero-slide campaign-full campaign-original original-vitamino" data-slide="3" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
-          <img src="campaigns/loreal-vitamino-color.webp" alt="Modelo com cabelos vermelhos e linha Vitamino Color Spectrum de L’Oréal Professionnel." loading="lazy" decoding="async">
+          <img src="campaigns/loreal-vitamino-color-hd.webp" alt="Modelo com cabelos vermelhos e linha Vitamino Color Spectrum de L’Oréal Professionnel." loading="lazy" decoding="async">
         </button>
         <div class="campaign-caption"><span>L’Oréal Professionnel · Vitamino Color Spectrum</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
       </article>
       <article class="hero-slide campaign-full campaign-original original-metal" data-slide="4" aria-hidden="true" inert>
         <button class="campaign-image-link" type="button" data-brand="L&#x27;Oréal Professionnel" aria-label="Explorar L&#x27;Oréal Professionnel">
-          <img src="campaigns/loreal-metal-detox.webp" alt="Campanha da linha Metal Detox de L’Oréal Professionnel com os produtos de cuidado capilar." loading="lazy" decoding="async">
+          <img src="campaigns/loreal-metal-detox-hd.webp" alt="Campanha da linha Metal Detox de L’Oréal Professionnel com os produtos de cuidado capilar." loading="lazy" decoding="async">
         </button>
         <div class="campaign-caption"><span>L’Oréal Professionnel · Metal Detox</span><button type="button" class="campaign-link" data-brand="L&#x27;Oréal Professionnel">Conhecer a marca <span>→</span></button></div>
       </article>
@@ -74,40 +74,40 @@
       <article class="hero-slide campaign-selection wella-edit" data-slide="7" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Wella Professionals</span><h2>O seu ritual de salão.</h2><p>Brilho, reparação e cuidado profissional.</p><button class="hero-cta" data-brand="Wella Professionals">Explorar Wella <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
-          <button class="campaign-product" type="button" data-details="5795" aria-label="Ver Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml"><img src="assets/produtos/48202.webp" alt="Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="5096" aria-label="Ver Kit Fusion + Oil Reflections Trio (3 Produtos)"><img src="assets/produtos/88183.webp" alt="Kit Fusion + Oil Reflections Trio (3 Produtos)" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="5099" aria-label="Ver Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)"><img src="assets/produtos/KIT011202.webp" alt="Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="5795" aria-label="Ver Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml"><img src="campaigns/products/48202.webp" alt="Wella Professionals Oil Reflections Luminous Reboost - Máscara Capilar 500ml" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="5096" aria-label="Ver Kit Fusion + Oil Reflections Trio (3 Produtos)"><img src="campaigns/products/88183.webp" alt="Kit Fusion + Oil Reflections Trio (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="5099" aria-label="Ver Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)"><img src="campaigns/products/KIT011202.webp" alt="Kit Wella Cronograma Capilar Fusion Nutri-Enrich Oil Reflections (4 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
       <article class="hero-slide campaign-selection repair-edit" data-slide="8" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">L&#x27;Oréal Professionnel &amp; Redken</span><h2>Reparação que faz parte da rotina.</h2><p>Conheça as linhas Absolut Repair, Metal Detox e Acidic Bonding.</p><button class="hero-cta" data-category="Kit">Ver kits <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
-          <button class="campaign-product" type="button" data-details="2137" aria-label="Ver Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)"><img src="assets/produtos/KT003874.webp" alt="Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="2224" aria-label="Ver Kit L&#x27;Oréal Professionnel Metal Detox + Absolut Repair Trio (3 Produtos)"><img src="assets/produtos/KT005594.webp" alt="Kit L&#x27;Oréal Professionnel Metal Detox + Absolut Repair Trio (3 Produtos)" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="3324" aria-label="Ver Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)"><img src="assets/produtos/KT000252.webp" alt="Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="2137" aria-label="Ver Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)"><img src="campaigns/products/KT003874.webp" alt="Kit L&#x27;Oréal Professionnel Absolut Repair Molecular (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="2224" aria-label="Ver Kit L&#x27;Oréal Professionnel Metal Detox + Absolut Repair Trio (3 Produtos)"><img src="campaigns/products/KT005594.webp" alt="Kit L&#x27;Oréal Professionnel Metal Detox + Absolut Repair Trio (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="3324" aria-label="Ver Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)"><img src="campaigns/products/KT000252.webp" alt="Kit Redken Acidic Bonding Concentrate Trio Padrão (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
       <article class="hero-slide campaign-selection kerastase-edit" data-slide="9" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Kérastase</span><h2>Um toque de luxo.</h2><p>Gloss Absolu e Genesis: cuidado para cada ritual capilar.</p><button class="hero-cta" data-brand="Kérastase">Conhecer Kérastase <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
-          <button class="campaign-product" type="button" data-details="1470" aria-label="Ver Kit Kérastase Gloss Absolu Home Trio (3 Produtos)"><img src="assets/produtos/KT005050.webp" alt="Kit Kérastase Gloss Absolu Home Trio (3 Produtos)" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="1647" aria-label="Ver Kérastase Gloss Absolu - Condicionador 250ml"><img src="assets/produtos/20073512.webp" alt="Kérastase Gloss Absolu - Condicionador 250ml" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="1422" aria-label="Ver Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)"><img src="assets/produtos/78557.webp" alt="Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="1470" aria-label="Ver Kit Kérastase Gloss Absolu Home Trio (3 Produtos)"><img src="campaigns/products/KT005050.webp" alt="Kit Kérastase Gloss Absolu Home Trio (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="1647" aria-label="Ver Kérastase Gloss Absolu - Condicionador 250ml"><img src="campaigns/products/20073512.webp" alt="Kérastase Gloss Absolu - Condicionador 250ml" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="1422" aria-label="Ver Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)"><img src="campaigns/products/78557.webp" alt="Kit Kérastase Genesis Anti-Chute Plus (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
       <article class="hero-slide campaign-selection asian-edit" data-slide="10" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Beleza asiática</span><h2>Descobertas do Japão e da Coreia.</h2><p>Fino, Tsubaki e Mise en Scène para renovar sua rotina.</p><button class="hero-cta" data-action="asian">Ver seleção asiática <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
-          <button class="campaign-product" type="button" data-details="0931" aria-label="Ver Fino Premium Touch - Máscara Capilar 230g"><img src="assets/produtos/MP357747.webp" alt="Fino Premium Touch - Máscara Capilar 230g" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="5077" aria-label="Ver Kit Tsubaki Premium Ex Intensive Repair Trio Care (3 Produtos)"><img src="assets/produtos/KIT007594.webp" alt="Kit Tsubaki Premium Ex Intensive Repair Trio Care (3 Produtos)" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="3155" aria-label="Ver Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)"><img src="assets/produtos/MP496614.webp" alt="Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="0931" aria-label="Ver Fino Premium Touch - Máscara Capilar 230g"><img src="campaigns/products/MP357747.webp" alt="Fino Premium Touch - Máscara Capilar 230g" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="5077" aria-label="Ver Kit Tsubaki Premium Ex Intensive Repair Trio Care (3 Produtos)"><img src="campaigns/products/KIT007594.webp" alt="Kit Tsubaki Premium Ex Intensive Repair Trio Care (3 Produtos)" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="3155" aria-label="Ver Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)"><img src="campaigns/products/MP496614.webp" alt="Kit Mise en Scène Damage Repair Perfect Serum (3 Produtos)" loading="lazy" decoding="async"></button>
         </div>
       </article>
       <article class="hero-slide campaign-selection shine-edit" data-slide="11" aria-hidden="true" inert>
         <div class="hero-content"><span class="hero-kicker">Brilho &amp; maciez</span><h2>O cuidado que ilumina.</h2><p>&amp;honey e Moroccanoil: conheça os favoritos de brilho.</p><button class="hero-cta" data-category="Óleo">Explorar óleos <span>→</span></button></div>
         <div class="campaign-selection-visual" aria-label="Produtos em destaque">
           <button class="campaign-product" type="button" data-details="0937" aria-label="Ver &amp;honey Deep Moist 1.0 - Shampoo 440ml"><img src="assets/produtos/20080408.webp" alt="&amp;honey Deep Moist 1.0 - Shampoo 440ml" loading="lazy" decoding="async"></button>
-          <button class="campaign-product" type="button" data-details="0942" aria-label="Ver &amp;honey Melty Moist Repair Hair Oil - Sérum Capilar 100ml"><img src="assets/produtos/20080453.webp" alt="&amp;honey Melty Moist Repair Hair Oil - Sérum Capilar 100ml" loading="lazy" decoding="async"></button>
+          <button class="campaign-product" type="button" data-details="0942" aria-label="Ver &amp;honey Melty Moist Repair Hair Oil - Sérum Capilar 100ml"><img src="campaigns/products/20080453.webp" alt="&amp;honey Melty Moist Repair Hair Oil - Sérum Capilar 100ml" loading="lazy" decoding="async"></button>
           <button class="campaign-product" type="button" data-details="3260" aria-label="Ver Moroccanoil Oil Treatment - Óleo Capilar 100ml"><img src="assets/produtos/3543.webp" alt="Moroccanoil Oil Treatment - Óleo Capilar 100ml" loading="lazy" decoding="async"></button>
         </div>
       </article>
@@ -139,6 +139,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><div class="shell empty-state">Ative o JavaScript para navegar pelo catálogo.</div></noscript>
 <script src="data/produtos.js" defer></script>
-<script src="app.js?v=20270101-header-icons15" defer></script>
+<script src="app.js?v=20270101-editorial-hd16" defer></script>
 </body>
 </html>

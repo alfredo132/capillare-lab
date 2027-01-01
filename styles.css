@@ -466,3 +466,38 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
  .site-header .header-action .header-action-text{font-size:9px}
  .site-header .header-action .counter{height:13px;min-width:13px;font-size:8px;right:-7px;top:-3px}
 }
+
+/* Carrossel: transição lateral bidirecional, sem fade e sem piscar. */
+.hero-track{touch-action:pan-y}
+.hero-slide{opacity:1;visibility:hidden;transform:translate3d(0,0,0);transition:transform .72s cubic-bezier(.22,.61,.36,1);pointer-events:none;z-index:0}
+.hero-slide.active{opacity:1;visibility:visible;transform:translate3d(0,0,0);pointer-events:auto;z-index:2}
+.hero-slide.is-preparing{visibility:visible;transform:translate3d(var(--hero-start,100%),0,0);transition:none;pointer-events:none;z-index:2}
+.hero-slide.is-leaving{visibility:visible;transform:translate3d(var(--hero-exit,-100%),0,0);pointer-events:none;z-index:1}
+.hero-slide.active,.hero-slide.is-preparing,.hero-slide.is-leaving{will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none!important}}
+/* Faixa superior e retorno ao cabeçalho editorial mais compacto. */
+#announcement-text[data-headline="true"]{font-size:clamp(12px,1.15vw,16px);font-weight:750;letter-spacing:.005em;line-height:1.25;color:#151515}
+:root[data-header-layout="editorial"] .announcement{min-height:34px;padding:5px 15px}
+:root[data-header-layout="editorial"] .header-main{min-height:82px}
+:root[data-header-layout="editorial"] .header-main .logo-frame{width:116px;height:78px}
+:root[data-header-layout="editorial"] .header-main .brand-logo{width:116px;height:116px}
+:root[data-header-layout="editorial"] .searchbox{max-width:380px;height:37px}
+:root[data-header-layout="editorial"] .main-nav{height:39px;gap:clamp(12px,2.1vw,30px)}
+@media(max-width:760px){
+ :root[data-header-layout="editorial"] .header-main{min-height:0}
+ :root[data-header-layout="editorial"] .header-main .logo-frame{width:90px;height:63px}
+ :root[data-header-layout="editorial"] .header-main .brand-logo{width:94px;height:94px}
+ :root[data-header-layout="editorial"] .main-nav{height:39px;gap:18px}
+}
+
+/* Preços com a mesma escala tipográfica, sem o valor promocional exagerado. */
+.product-card .old-price,.product-card .current-price{font-size:18px;line-height:1.25;letter-spacing:0;min-height:22px}
+.product-card .old-price{font-weight:400;color:#858585}
+.product-card .current-price{font-weight:700}
+.product-card .old-price.bundle-reference{white-space:normal}
+.product-card .pix-price{font-size:12px;line-height:1.25}
+.detail-text .old-price,.detail-text .current-price{font-size:20px;line-height:1.25}
+@media(max-width:760px){
+ .product-card .old-price,.product-card .current-price{font-size:15px;min-height:19px}
+ .product-card .pix-price{font-size:11px}
+}

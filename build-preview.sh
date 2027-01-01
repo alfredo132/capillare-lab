@@ -42,7 +42,8 @@ class HeroParser(HTMLParser):
         if tag=='img' and a.get('src','').startswith('campaigns/'): self.photos.append(a['src'])
 hero=HeroParser(); hero.feed((p/'index.html').read_text())
 assert hero.slides == hero.dots and len(hero.slides)==12
-assert len(hero.photos)==5 and all((p/x).is_file() for x in hero.photos)
+assert len([x for x in hero.photos if x.endswith('-hd.webp')])==5
+assert len(hero.photos)==18 and all((p/x).is_file() for x in hero.photos)
 print(f'{len(hero.slides)} campanhas; {len(hero.photos)} novas fotos verificadas.')
 print(f'{len(items)} produtos, {len({x["marca"] for x in items})} marcas, {len(local)} fotos locais verificadas.')
 PY
