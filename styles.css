@@ -451,3 +451,18 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
  :root[data-header-layout="editorial"] .header-main .logo-frame{width:91px;height:66px}
  :root[data-header-layout="editorial"] .header-main .brand-logo{width:98px;height:98px}
 }
+
+/* Utilidades de loja: ícones de traço fino, rótulos discretos e badge somente quando necessário. */
+.site-header .header-actions .header-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;height:49px;padding:2px 0;color:#242424;font-weight:400;background:transparent;border:0;line-height:1;position:relative}
+.site-header .header-action .header-action-icon{display:block;position:relative;width:27px;height:27px}
+.site-header .header-action .header-action-icon svg{width:27px;height:27px}
+.site-header .header-action .header-action-text{display:block;font-size:10.5px;line-height:1.15;font-weight:400;color:#454545}
+.site-header .header-action .counter{position:absolute;top:-4px;right:-9px;font-size:9px;height:15px;min-width:15px;padding:0 3px;border-radius:10px;font-weight:600;border:1px solid #fff;box-sizing:content-box}
+.site-header .header-actions .header-action:hover{color:var(--sale-ink)}
+.site-header .header-actions .header-action:hover .header-action-text{color:var(--sale-ink)}
+@media(max-width:760px){
+ .site-header .header-actions .header-action{min-width:39px;height:43px;gap:2px;padding:2px 0}
+ .site-header .header-action .header-action-icon,.site-header .header-action .header-action-icon svg{width:23px;height:23px}
+ .site-header .header-action .header-action-text{font-size:9px}
+ .site-header .header-action .counter{height:13px;min-width:13px;font-size:8px;right:-7px;top:-3px}
+}
