@@ -134,6 +134,23 @@ const storeBundleSpecs = [
     687.9
   ]
 ];
+// Notas dos três produtos avulsos (shampoo, condicionador e máscara), em décimos.
+ // Pesquisa de catálogo de 30/12/2026, complementada na Beleza na Web em 01/01/2027.
+ // Não são avaliações do kit nem representam avaliações feitas na Capillare Lab.
+const storeBundleRatings = new Map([
+  ['CAP-WELLA-OIL-TRIO',[48,49,48]],
+  ['CAP-WELLA-FUSION-TRIO',[48,49,49]],
+  ['CAP-WELLA-NUTRI-TRIO',[48,48,48]],
+  ['CAP-WELLA-COLOR-TRIO',[48,48,48]],
+  ['CAP-WELLA-REPAIR-TRIO',[47,33,46]],
+  ['CAP-WELLA-LUXE-TRIO',[48,47,48]],
+  ['CAP-KERASTASE-GLOSS-TRIO',[50,50,48]],
+  ['CAP-KERASTASE-PREMIERE-TRIO',[50,50,49]],
+  ['CAP-KERASTASE-GENESIS-TRIO',[49,48,49]],
+  ['CAP-KERASTASE-NUTRITIVE-TRIO',[49,49,48]],
+  ['CAP-KERASTASE-CHROMA-TRIO',[47,40,46]],
+  ['CAP-KERASTASE-BLOND-TRIO',[48,49,47]]
+]);
 function makeStoreBundles(items){
   const itemBySku=new Map(items.map(p=>[String(p.sku),p]));
   return storeBundleSpecs.flatMap(([sku,line,shampoo,conditioner,mask,sale])=>{
@@ -144,13 +161,16 @@ function makeStoreBundles(items){
     const referenceCents=componentProducts.reduce((sum,p)=>sum+Math.round(price(p)*100),0);
     const saleCents=Math.round(sale*100);
     if(saleCents<=0||referenceCents<=saleCents)return [];
+    const componentRatings=storeBundleRatings.get(sku);
+    const ratingSum=componentRatings?.reduce((sum,n)=>sum+n,0);
+    const average=ratingSum===undefined?null:ratingSum/30;
     return [{
       id:sku,sku,marca:brand,categoria:'Kit',
       produto:'Kit '+brand+' '+line+' - Shampoo, Condicionador e Máscara (3 Produtos)',
       descricao:'Rotina de três produtos da linha '+line+'. Contém: '+componentProducts.map(p=>p.produto).join('; ')+'.',
       preco_original:referenceCents/100,preco_atual_cartao:saleCents/100,preco_pix:null,
       desconto_percentual:Math.round((referenceCents-saleCents)*100/referenceCents),
-      nota:null,avaliacoes:null,disponibilidade:'Disponível na listagem',coleta:'31/12/2026',
+      nota:average,nota_media_itens:componentRatings||null,avaliacoes:null,disponibilidade:'Disponível na listagem',coleta:'31/12/2026',
       promocao_loja:true,kit_proprio:true,component_skus:[shampoo,conditioner,mask],componentProducts
     }];
   });
@@ -195,8 +215,17 @@ document.addEventListener('error',e=>{
   const fallback=el.dataset.fallback;if(fallback){delete el.dataset.fallback;el.src=fallback;return}
   el.dataset.failed='1';el.src=placeholder;el.closest('.product-photo')?.classList.add('missing')
 },true);
-function label(p){return p.nota==null?'<span class="rating muted">Sem avaliação registrada</span>':'<span class="rating" aria-label="Nota '+esc(p.nota)+' de 5'+(num(p.avaliacoes)!==null?', '+esc(p.avaliacoes)+' avaliações':'')+'"><span class="rating-stars" aria-hidden="true">'+('★'.repeat(Math.round(Math.max(0,Math.min(5,p.nota))))+'☆'.repeat(5-Math.round(Math.max(0,Math.min(5,p.nota)))))+'</span><b>'+esc(Number(p.nota).toLocaleString('pt-BR'))+'</b>'+(num(p.avaliacoes)!==null?'<small>('+p.avaliacoes.toLocaleString('pt-BR')+')</small>':'')+'</span>'}
-function priceMarkup(p){if(!available(p))return '<div class="price-area"><span class="stock-warning">Indisponível</span>'+(num(p.preco_referencia_indisponivel)!==null?'<span class="price-note">Ref. '+fmt(p.preco_referencia_indisponivel)+'</span>':'')+'</div>';const val=price(p),old=num(p.preco_original),pix=num(p.preco_pix);return '<div class="price-area'+(hasDiscount(p)?' is-on-sale':'')+'"><span class="old-price'+(p.kit_proprio?' bundle-reference':'')+'">'+(old!==null&&val!==null&&old>val?(p.kit_proprio?'Avulsos: ':'')+fmt(old):'&nbsp;')+'</span><div class="current-price">'+(val===null?'Sob consulta':fmt(val))+'</div>'+(pix!==null&&pix!==val?'<span class="pix-price'+(val!==null&&pix<val?' pix-saving':'')+'">'+fmt(pix)+' no Pix</span>':'<span class="price-note">'+(p.kit_proprio?'Preço do kit':p.promocao_loja?'Oferta da loja':'Preço na pesquisa')+'</span>')+'</div>'}
+function label(p){
+  if(p.nota==null)return '<span class="rating muted">Sem avaliação registrada</span>';
+  const isBundle=Array.isArray(p.nota_media_itens);
+  // Uma casa decimal, sem arredondar a média do kit para cima (4,98 → 4,9).
+  const displayed=isBundle?Math.floor(p.nota_media_itens.reduce((a,b)=>a+b,0)/3)/10:Number(p.nota);
+  const score=displayed.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const title=isBundle?'Média das avaliações dos três produtos avulsos na Beleza na Web: '+score+' de 5':'Nota '+score+' de 5'+(num(p.avaliacoes)!==null?', '+p.avaliacoes+' avaliações':'');
+  const stars=Math.round(Math.max(0,Math.min(5,displayed)));
+  return '<span class="rating" aria-label="'+esc(title)+'"'+(isBundle?' title="'+esc(title)+'"':'')+'><span class="rating-stars" aria-hidden="true">'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</span><b>'+esc(score)+'</b>'+(isBundle?'<small>média dos 3</small>':num(p.avaliacoes)!==null?'<small>('+p.avaliacoes.toLocaleString('pt-BR')+')</small>':'')+'</span>';
+}
+function priceMarkup(p){if(!available(p))return '<div class="price-area"><span class="stock-warning">Indisponível</span>'+(num(p.preco_referencia_indisponivel)!==null?'<span class="price-note">Ref. '+fmt(p.preco_referencia_indisponivel)+'</span>':'')+'</div>';const val=price(p),old=num(p.preco_original),pix=num(p.preco_pix);return '<div class="price-area'+(hasDiscount(p)?' is-on-sale':'')+'"><span class="old-price'+(p.kit_proprio?' bundle-reference':'')+'">'+(old!==null&&val!==null&&old>val?(p.kit_proprio?'Avulsos: ':'')+fmt(old):'&nbsp;')+'</span><div class="current-price">'+(val===null?'Sob consulta':fmt(val))+'</div>'+(pix!==null&&pix!==val?'<span class="pix-price'+(val!==null&&pix<val?' pix-saving':'')+'">'+fmt(pix)+' no Pix</span>':p.kit_proprio?'':'<span class="price-note">'+(p.promocao_loja?'Oferta da loja':'Preço na pesquisa')+'</span>')+'</div>'}
 function card(p){const fav=favorites.has(p.id), discount=available(p)&&num(p.desconto_percentual)!==null&&p.desconto_percentual>0;return '<article class="product-card" data-product-card="'+esc(p.id)+'"><div class="product-meta-top">'+(discount?'<span class="discount-badge">−'+esc(p.desconto_percentual)+'%</span>':!available(p)?'<span class="unavailable-badge">Indisponível</span>':'')+'<button class="favorite-toggle '+(fav?'active':'')+'" data-favorite="'+esc(p.id)+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Remover dos favoritos':'Adicionar aos favoritos')+'">'+icons.heart+'</button></div><button class="product-photo" data-details="'+esc(p.id)+'" aria-label="Ver detalhes de '+esc(p.produto)+'">'+img(p,{quality:'card'})+'</button><div class="product-content"><span class="product-brand">'+esc(p.marca)+'</span><button class="product-name" data-details="'+esc(p.id)+'" title="'+esc(p.produto)+'">'+esc(p.produto)+'</button>'+label(p)+'<div class="card-bottom">'+priceMarkup(p)+'<button class="add-bag" data-add="'+esc(p.id)+'" aria-label="Adicionar '+esc(p.produto)+' à sacola" '+(canAdd(p)?'':'disabled')+'>'+icons.bag+'</button></div></div></article>'}
 function notify(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.hidden=true,2700)}
 function saveState(){writeStored('studio-capilar-favorites-v1',[...favorites]);writeStored('studio-capilar-bag-v1',bag);refreshCounts()}
