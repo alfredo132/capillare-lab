@@ -286,10 +286,10 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
 .palette-option[aria-pressed=true]{background:#f1f1f1;border-color:#aaa}
 .palette-swatches i,.palette-swatches i:last-child{width:28px;height:28px;border-radius:50%}
 .theme-menu{width:245px}
-.main-nav .offer-chip{min-width:166px;min-height:38px;color:#fff;background:#070707;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;animation:offer-pulse 4s ease-in-out infinite}
+.main-nav .offer-chip{min-width:166px;min-height:38px;color:#fff;background:#070707;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;animation:offer-pulse .8s steps(1,end) infinite}
 @keyframes offer-pulse{
- 0%,38%,100%{background:#070707;color:#fff}
- 50%,88%{background:var(--theme-detail);color:var(--sale-on)}
+ 0%,100%{background:#070707;color:#fff}
+ 50%{background:var(--theme-detail);color:var(--sale-on)}
 }
 @media(prefers-reduced-motion:reduce){.main-nav .offer-chip{animation:none}}
 
