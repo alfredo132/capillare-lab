@@ -34,17 +34,25 @@ assert (p/'assets/capillare-lab-logo.png').is_file()
 assert '--store-font:"Helvetica Neue",Helvetica,Arial,sans-serif' in (p/'styles.css').read_text()
 from html.parser import HTMLParser
 class HeroParser(HTMLParser):
-    def __init__(self): super().__init__(); self.slides=[]; self.dots=[]; self.photos=[]
+    def __init__(self): super().__init__(); self.slides=[]; self.dots=[]; self.photos=[]; self.campaign_photos=[]; self.in_slide=False; self.rail_ids=[]
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
-        if tag=='article' and 'data-slide' in a: self.slides.append(a['data-slide'])
+        if tag=='article' and 'data-slide' in a:
+            self.slides.append(a['data-slide']); self.in_slide=True
         if tag=='button' and 'data-dot' in a: self.dots.append(a['data-dot'])
-        if tag=='img' and a.get('src','').startswith('campaigns/'): self.photos.append(a['src'])
+        if tag=='img' and a.get('src','').startswith('campaigns/'):
+            self.campaign_photos.append(a['src'])
+            if self.in_slide: self.photos.append(a['src'])
+        if tag=='div' and 'product-rail' in a.get('class','').split(): self.rail_ids.append(a.get('id'))
+    def handle_endtag(self, tag):
+        if tag=='article': self.in_slide=False
 hero=HeroParser(); hero.feed((p/'index.html').read_text())
 assert hero.slides == hero.dots and len(hero.slides)==12
 assert len([x for x in hero.photos if x.endswith('-hd.webp')])==5
-assert len(hero.photos)==18 and all((p/x).is_file() for x in hero.photos)
-print(f'{len(hero.slides)} campanhas; {len(hero.photos)} novas fotos verificadas.')
+assert len(hero.photos)==18
+assert all((p/x).is_file() for x in hero.campaign_photos), 'Foto de campanha ausente'
+assert {'deals-rail','wella-rail','exclusive-rail','kerastase-rail','loreal-rail','asian-rail','featured-rail'} <= set(hero.rail_ids), 'Vitrine ausente'
+print(f'{len(hero.slides)} campanhas no carrossel; {len(hero.campaign_photos)} referências de fotos verificadas na home.')
 print(f'{len(items)} produtos, {len({x["marca"] for x in items})} marcas, {len(local)} fotos locais verificadas.')
 PY
 sed -i '/<head>/a <meta name="robots" content="noindex,nofollow">' "$out/index.html"
