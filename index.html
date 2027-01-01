@@ -8,7 +8,7 @@
 <meta name="description" content="Cuidados capilares, produtos profissionais e beleza asiática. Explore tratamentos, máscaras, óleos e kits.">
 <link rel="icon" href="assets/capillare-lab-logo.png" type="image/png">
 <script>const h=new URLSearchParams(location.search).get("cabecalho");if(["compacto","editorial","boutique"].includes(h))document.documentElement.dataset.headerLayout=h;else if(h==="atual")delete document.documentElement.dataset.headerLayout;</script>
-<link rel="stylesheet" href="styles.css?v=20270101-hover19">
+<link rel="stylesheet" href="styles.css?v=20270101-pdp23">
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -27,6 +27,7 @@
   <section class="brand-panel shell" id="brand-panel" hidden aria-labelledby="brand-panel-title"><div class="brand-panel-top"><h2 id="brand-panel-title">Marcas</h2><div class="brand-panel-actions"><button type="button" class="brand-panel-all" data-menu-all>Ver todos os produtos <span aria-hidden="true">→</span></button><button type="button" class="icon-button" id="brand-panel-close" aria-label="Fechar marcas">×</button></div></div><div id="brand-panel-list" class="brand-panel-list"></div></section>
 </header>
 <main id="main">
+<div id="storefront">
   <div id="inicio"></div>
   <section class="hero shell" aria-label="Campanhas de destaque" aria-roledescription="carrossel">
     <div class="hero-track" id="hero-track">
@@ -133,13 +134,15 @@
     <div class="catalog-tools" hidden><label class="filter-search"><span>Buscar</span><input id="catalog-search" type="search" placeholder="Nome, linha ou SKU"></label><label><span>Marca</span><select id="filter-brand"><option value="">Todas as marcas</option></select></label><label><span>Categoria</span><select id="filter-category"><option value="">Todas</option></select></label><label><span>Disponibilidade</span><select id="filter-status"><option value="all">Todas</option><option value="available">Disponível na pesquisa</option><option value="unavailable">Indisponível</option></select></label><label><span>Ordenar por</span><select id="filter-sort"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="discount">Maior desconto</option><option value="review">Mais avaliados</option><option value="az">Nome A–Z</option></select></label><button id="clear-filters" class="text-button">Limpar</button></div>
     <div class="active-filter" id="active-filter" hidden><span id="active-filter-label"></span><button id="remove-mode" aria-label="Remover seleção">×</button></div><div class="product-grid" id="catalog-grid" aria-busy="true"></div><div id="catalog-empty" class="empty-state" hidden><h3>Nenhum produto encontrado</h3><p>Tente buscar outro nome ou limpar os filtros.</p><button class="primary-button" data-action="all">Ver todos</button></div><button id="load-more" class="load-more" hidden>Carregar mais produtos <span>↓</span></button>
   </section>
+</div>
+<section id="product-page" class="product-page shell" hidden tabindex="-1" aria-label="Detalhes do produto"></section>
 </main>
 <footer id="sobre-capillare"><div class="shell footer-layout"><div><a class="wordmark footer-brand" href="#inicio"><span class="logo-frame"><img class="brand-logo" src="assets/capillare-lab-logo.png" alt="Capillare Lab"></span></a><p>Cuidados capilares profissionais e descobertas de beleza.</p></div><div><h3>Explore</h3><button data-action="offers">Ofertas</button><button data-brand="Wella Professionals">Wella Professionals</button><button data-action="asian">Beleza asiática</button></div><div><h3>Catálogo</h3><button data-action="all">Todos os produtos</button><button data-action="brands">Marcas</button><button id="footer-favorites">Favoritos</button></div><div class="footer-note"><h3>Loja em desenvolvimento</h3><p>Campanhas provisórias. Dados de catálogo pesquisados em 30/12/2026; valores promocionais próprios podem diferir da pesquisa. Avaliações consultadas na Beleza na Web em 01/01/2027; kits próprios exibem a média dos itens. Pagamentos não habilitados.</p></div></div><div class="shell footer-bottom">© 2026 Capillare Lab — demonstração de loja.</div></footer>
-<dialog id="product-dialog" class="product-dialog"><button class="dialog-close icon-button" id="close-product" aria-label="Fechar detalhes">×</button><div id="product-detail"></div></dialog>
+<dialog id="product-dialog" class="product-dialog image-lightbox" aria-label="Imagem ampliada"><button class="dialog-close icon-button" id="close-product" aria-label="Fechar imagem ampliada">×</button><div id="product-detail"></div></dialog>
 <dialog id="drawer" class="drawer"><div class="drawer-header"><h2 id="drawer-title">Minha sacola</h2><button id="close-drawer" class="icon-button" aria-label="Fechar">×</button></div><div id="drawer-body"></div><div id="drawer-footer"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><div class="shell empty-state">Ative o JavaScript para navegar pelo catálogo.</div></noscript>
 <script src="data/produtos.js" defer></script>
-<script src="app.js?v=20270101-ratings22" defer></script>
+<script src="app.js?v=20270101-pdp23" defer></script>
 </body>
 </html>
