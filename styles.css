@@ -358,3 +358,96 @@ footer .footer-layout p,footer .footer-layout button,footer .footer-bottom{color
 .kit-packshots--kerastase img:nth-child(1){left:17%}
 .kit-packshots--kerastase img:nth-child(2){left:43%}
 .kit-packshots--kerastase img:nth-child(3){left:72%}
+
+/* Cabeçalho: redução do botão de ofertas na versão atual e alternativas de prévia. */
+.main-nav .offer-chip{width:auto;min-width:100px;min-height:30px;padding:6px 17px;font-size:12px;line-height:1.35;letter-spacing:.025em}
+.header-lockup{display:none}
+:root[data-header-layout]{scroll-padding-top:156px}
+:root[data-header-layout] .announcement{min-height:30px;font-size:11.5px;line-height:1.4;padding:4px 12px}
+:root[data-header-layout] .site-header{box-shadow:0 1px 0 #e0e0e0}
+:root[data-header-layout] .main-nav{height:43px;gap:clamp(12px,1.9vw,28px);scrollbar-width:none}
+:root[data-header-layout] .main-nav>button{font-size:14px;font-weight:400;line-height:1.2}
+:root[data-header-layout] .main-nav .nav-accent{font-weight:500;color:var(--ink)}
+:root[data-header-layout] .main-nav .offer-chip{font-size:11px;font-weight:700;min-height:28px;min-width:88px;padding:5px 15px}
+:root[data-header-layout] .header-action{font-size:13px;font-weight:400;gap:6px}
+:root[data-header-layout] .header-action svg{width:22px;height:22px}
+:root[data-header-layout] .theme-trigger{border:0;border-radius:0;background:none;padding:6px 0;font-size:11px;font-weight:400;gap:5px}
+:root[data-header-layout] .theme-trigger-swatch{width:13px;height:13px}
+:root[data-header-layout] .theme-caret{font-size:11px}
+:root[data-header-layout] .searchbox{height:40px;border-radius:4px;background:#fff;border-color:#d5d5d5}
+:root[data-header-layout] .searchbox input{font-size:14px;padding:0 13px}
+:root[data-header-layout] .search-suggestions{top:calc(100% + 5px)}
+:root[data-header-layout] .header-main{gap:23px;min-height:80px}
+:root[data-header-layout] .header-actions{gap:19px}
+:root[data-header-layout] .main-nav>button[data-nav-menu][aria-expanded="true"]{box-shadow:inset 0 -2px var(--theme-detail)}
+/* A — Compacto: símbolo e assinatura horizontal, barra de pesquisa tradicional. */
+:root[data-header-layout="compacto"] .header-main,
+:root[data-header-layout="boutique"] .header-main{grid-template-columns:200px minmax(190px,1fr) auto}
+:root[data-header-layout="compacto"] .wordmark .logo-frame,
+:root[data-header-layout="boutique"] .wordmark .logo-frame{display:none}
+:root[data-header-layout="compacto"] .header-lockup,
+:root[data-header-layout="boutique"] .header-lockup{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.header-symbol{position:relative;display:block;width:56px;height:55px;overflow:hidden;flex-shrink:0}
+.header-symbol img{position:absolute;width:110px;height:110px;max-width:none;object-fit:contain;top:50%;left:50%;transform:translate(-50%,-42%);mix-blend-mode:multiply}
+.header-logotype{font-size:15px;font-weight:400;letter-spacing:.19em;line-height:1.1;text-align:center;color:#151515}
+.header-logotype small{display:block;font-size:9px;letter-spacing:.45em;margin-top:5px;margin-left:4px}
+:root[data-header-layout="compacto"] .main-nav{border-top:1px solid #f0f0f0;justify-content:space-between}
+:root[data-header-layout="compacto"] .main-nav>button:last-child{margin-left:0}
+/* B — Editorial: logo original ao centro, pesquisa discreta à esquerda. */
+:root[data-header-layout="editorial"] .header-main{grid-template-columns:minmax(210px,1fr) 132px minmax(210px,1fr);grid-template-areas:"search logo actions";min-height:94px;column-gap:22px}
+:root[data-header-layout="editorial"] .header-main .wordmark{grid-area:logo;align-items:center;justify-content:center}
+:root[data-header-layout="editorial"] .header-main .logo-frame{width:124px;height:90px}
+:root[data-header-layout="editorial"] .header-main .brand-logo{width:132px;height:132px}
+:root[data-header-layout="editorial"] .searchbox{grid-area:search;max-width:360px;border:0;border-bottom:1px solid #919191;border-radius:0}
+:root[data-header-layout="editorial"] .searchbox:focus-within{border-bottom-color:var(--sale-ink)}
+:root[data-header-layout="editorial"] .header-actions{grid-area:actions;justify-content:flex-end}
+:root[data-header-layout="editorial"] .main-nav{justify-content:center;border-top:1px solid #efefef;gap:clamp(13px,2vw,32px)}
+:root[data-header-layout="editorial"] .main-nav>button:last-child{margin-left:0}
+/* C — Boutique: assinatura à esquerda, busca e departamentos em duas linhas à direita. */
+:root[data-header-layout="boutique"] .searchbox{background:#f7f7f7;border-color:#ededed}
+:root[data-header-layout="boutique"] .main-nav{justify-content:space-between}
+:root[data-header-layout="boutique"] .main-nav>button:last-child{margin-left:0}
+@media(min-width:1150px){
+ :root[data-header-layout="boutique"] .site-header{display:grid;grid-template-columns:178px minmax(0,1fr) auto;grid-template-rows:59px 46px;column-gap:26px;align-items:center;padding-inline:max(25px,calc((100% - 1600px)/2));}
+ :root[data-header-layout="boutique"] .header-main{display:contents}
+ :root[data-header-layout="boutique"] .header-main .wordmark{grid-column:1;grid-row:1/3;align-items:center;align-self:stretch;justify-content:center;border-right:1px solid #ebebeb;padding-right:20px}
+ :root[data-header-layout="boutique"] .header-main .header-lockup{gap:5px;flex-direction:column}
+ :root[data-header-layout="boutique"] .header-symbol{width:47px;height:45px}
+ :root[data-header-layout="boutique"] .header-symbol img{width:90px;height:90px}
+ :root[data-header-layout="boutique"] .header-logotype{font-size:14px}
+ :root[data-header-layout="boutique"] .header-logotype small{font-size:8px;margin-top:4px}
+ :root[data-header-layout="boutique"] .header-main .searchbox{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0}
+ :root[data-header-layout="boutique"] .header-actions{grid-column:3;grid-row:1}
+ :root[data-header-layout="boutique"] .main-nav{grid-column:2/4;grid-row:2;width:100%;margin:0;border-top:1px solid #ededed;height:46px;gap:clamp(9px,1.25vw,20px)}
+ :root[data-header-layout="boutique"] .main-nav>button{font-size:13px}
+}
+@media(max-width:1100px){
+ :root[data-header-layout] .header-actions{gap:13px}
+ :root[data-header-layout] .header-main{gap:15px}
+ :root[data-header-layout="compacto"] .header-main,:root[data-header-layout="boutique"] .header-main{grid-template-columns:185px minmax(140px,1fr) auto}
+ :root[data-header-layout="editorial"] .header-main{grid-template-columns:minmax(120px,1fr) 112px minmax(120px,1fr)}
+ :root[data-header-layout="editorial"] .main-nav{justify-content:flex-start}
+}
+@media(max-width:760px){
+ .main-nav .offer-chip{min-width:82px;min-height:28px;padding:5px 12px;font-size:11px}
+ :root[data-header-layout]{scroll-padding-top:174px}
+ :root[data-header-layout] .announcement{font-size:10.5px}
+ :root[data-header-layout] .header-main,:root[data-header-layout="compacto"] .header-main,:root[data-header-layout="boutique"] .header-main,:root[data-header-layout="editorial"] .header-main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo actions" "search search";column-gap:10px;row-gap:7px;min-height:0;padding-block:7px}
+ :root[data-header-layout] .header-main .wordmark{grid-area:logo;align-items:flex-start;justify-content:center}
+ :root[data-header-layout] .header-main .searchbox{grid-area:search;width:100%;max-width:none;min-width:0}
+ :root[data-header-layout] .header-main .header-actions{grid-area:actions;gap:10px}
+ :root[data-header-layout] .header-action{padding:5px 0}
+ :root[data-header-layout] .header-action svg{width:20px;height:20px}
+ :root[data-header-layout] .theme-trigger{font-size:10px;gap:4px}
+ :root[data-header-layout] .theme-trigger-swatch{width:11px;height:11px}
+ :root[data-header-layout] .main-nav{height:40px;gap:18px;justify-content:flex-start}
+ :root[data-header-layout] .main-nav>button{font-size:12px}
+ :root[data-header-layout] .main-nav .offer-chip{min-width:82px;min-height:28px;padding:5px 12px;font-size:11px}
+ :root[data-header-layout] .header-symbol{width:42px;height:44px}
+ :root[data-header-layout] .header-symbol img{width:83px;height:83px}
+ :root[data-header-layout] .header-lockup{gap:5px}
+ :root[data-header-layout] .header-logotype{font-size:11px;letter-spacing:.12em}
+ :root[data-header-layout] .header-logotype small{font-size:7px;margin-top:3px}
+ :root[data-header-layout="editorial"] .header-main .logo-frame{width:91px;height:66px}
+ :root[data-header-layout="editorial"] .header-main .brand-logo{width:98px;height:98px}
+}
