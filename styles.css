@@ -858,3 +858,26 @@ body:has(.site-header.is-compact){
 @media(max-width:1050px){.discovery-card{grid-template-columns:42% minmax(0,1fr);min-height:130px;padding:10px 8px 10px 3px}.discovery-visual img{max-height:118px}.discovery-copy{gap:12px}}
 @media(max-width:760px){.home-discovery{padding-bottom:30px}.home-discovery h2{font-size:22px;margin-bottom:13px}.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-copy strong{font-size:17px}.discovery-card{min-height:122px}.discovery-intro{margin-top:17px;font-size:12px}.catalog-page-active .catalog{padding-top:15px}.catalog-breadcrumb{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.discovery-card,.discovery-visual img{transition:none}}
+
+/* Busca editorial: campo aberto com filete, sem cápsula preenchida. */
+:root[data-header-layout="editorial"] .site-header .searchbox{
+ background:transparent;border:0;border-bottom:1px solid currentColor;
+ border-bottom-color:color-mix(in srgb,var(--header-on) 56%,transparent);
+ border-radius:0;width:100%;max-width:410px;height:42px;
+}
+:root[data-header-layout="editorial"] .site-header .searchbox input{
+ font-size:15px;font-weight:400;letter-spacing:.015em;padding-inline:2px 10px;border-radius:0;
+}
+:root[data-header-layout="editorial"] .site-header .searchbox input::placeholder{color:var(--header-on);opacity:1}
+:root[data-header-layout="editorial"] .site-header .searchbox>button{flex-basis:42px;padding:0 7px;border-radius:0}
+:root[data-header-layout="editorial"] .site-header .searchbox>button svg{width:21px;height:21px;stroke-width:1.45}
+:root[data-header-layout="editorial"] .site-header .searchbox:focus-within{
+ border-bottom-color:var(--header-on);box-shadow:0 1px 0 var(--header-on);
+}
+:root[data-header-layout="editorial"] .site-header.is-compact .searchbox{height:40px}
+@media(max-width:760px){
+ :root[data-header-layout="editorial"] .site-header .searchbox{max-width:none;height:43px}
+ :root[data-header-layout="editorial"] .site-header .searchbox input{font-size:14px;padding-inline:5px}
+ :root[data-header-layout="editorial"] .site-header.is-compact .searchbox input{font-size:12px}
+ :root[data-header-layout="editorial"] .site-header.is-compact .searchbox>button{flex-basis:36px;padding-inline:6px}
+}
